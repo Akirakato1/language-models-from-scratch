@@ -42,7 +42,7 @@ def main():
     torch.set_num_threads(1)
     torch.manual_seed(args.seed)
     rng = torch.Generator().manual_seed(args.seed + 1)
-    train = corpus("README.md", "ROADMAP.md", "architecture.md",
+    train = corpus("START.md", "ROADMAP.md", "architecture.md",
                    "labs/01-loss.md", "labs/02-attention.md")
     validation = corpus("labs/03-decoder.md")
     # Nonoverlapping target blocks give each scored byte exactly one vote.

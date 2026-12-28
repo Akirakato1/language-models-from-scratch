@@ -1,10 +1,24 @@
 # Lab log
 
-**Next session** — Start with the [scalar exercise](README.md#the-first-20-minutes), then implement `examples` in [workbook.py](workbook.py). No learner progress has been marked.
+**Next session** — Answer the [LSTM gate exercise](conversations/2026-12-28.md#turn-14) before opening [the recurrent notebook](labs/recurrent-memory.ipynb). Predict the cell state and visible output separately. The first open code exercise is `examples` in [workbook.py](workbook.py).
+
+## 28 December 2026
+
+[Discussion](conversations/2026-12-28.md) · [Research questions](research/README.md) · [Baseline runs](reference-runs.md)
+
+| Topic | Evidence of progress | Still to test |
+|---|---|---|
+| Shared weights | Computed the two forward activations, then corrected the two gradient contributions to 4 and 6. Their sum is the shared gradient. [Work](conversations/2026-12-28.md#turn-03) | Compare the two optimizers after matching the step size in parameter space. |
+| Inductive bias | Identified that a fixed permutation preserves the input information and predicted equal dense-network performance. [Argument](conversations/2026-12-28.md#turn-11) | Verify the equivariance of a gradient step with a paired initialization. The proposed MNIST comparison is open. |
+| Language modeling | Used bigrams to distinguish two sentences with the same unigram counts. [Discussion](conversations/2026-12-28.md#turn-13) | Construct two different sentences with identical bigram counts. |
+| Recurrent models | Chose LSTM, GRU, encoder–decoder models and Bahdanau attention for review. [Lesson](conversations/2026-12-28.md#turn-14) | Rebuild both gated cells and check their outputs independently. |
+
+The notebook and numerical baselines are tutor-provided demonstrations. The workbook checkpoints track independent work.
 
 ## Checkpoints
 
-- [ ] Explain why the tied scalar receives two gradient contributions.
+- [x] Calculate the two independent gradient contributions, 4 and 6.
+- [ ] Explain why the tied scalar receives their sum without looking at the notes.
 - [ ] Derive the bigram limit without running code. Pass Lab 1.
 - [ ] Draw the mask and predict the output before calling PyTorch. Pass Lab 2.
 - [ ] Reconstruct the decoder without the reference and test its gradients. Pass Lab 3.

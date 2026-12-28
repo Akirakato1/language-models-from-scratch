@@ -5,3 +5,14 @@ __pycache__/
 runs/
 *.pt
 *.pth
+.env
+.env.*
+*.pem
+*.key
+*.safetensors
+*.ckpt
+*.gguf
+wandb/
+checkpoints/
+private/
+data/raw/
