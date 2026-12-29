@@ -2,6 +2,18 @@
 
 [Progress](../journal.md) · [Discussion](../conversations/README.md) · [Reference experiments](../reference-runs.md)
 
+<a id="lstm-check"></a>
+
+## 2026-12-29 · Is the full LSTM derivative the forget-gate product?
+
+**Prediction.** In the [two-step derivation](../labs/lstm-derivation.md), fixed gates of 0.5 give a direct memory derivative of 0.25. The total derivative at zero is $0.25+r/8$ when the candidate reads the previous hidden state with weight $r$. The initial hidden state is held fixed.
+
+**Method.** Run `python labs/lstm_gradients.py`. The [reference implementation](../labs/lstm_gradients.py) evaluates an analytic scalar example and a seeded, four-step vector sequence with input width 2, hidden width 3 and summed half-squared error at every step. Seed 23, PyTorch 2.4.1+cpu and float64. No training or data split is involved. The [LSTMCell equations](https://docs.pytorch.org/docs/2.9/generated/torch.nn.LSTMCell.html) define the gate convention.
+
+**Measured.** At $r=-2,0,2$ autograd returned $0,0.25,0.50$ respectively. For the vector case the maximum absolute deviation between manual and autograd gradients across inputs, initial states, weights and combined bias was $5.55\times10^{-17}$. The first input weight of the first forget row had derivative 0.05382883 with both the manual method and a central difference of step $10^{-5}$, rounded to eight decimals.
+
+**Scope.** This checks local sensitivity on small examples. It does not measure long-context recall. A useful follow-up is to vary the feedback weight and initial state independently and inspect when the two routes cancel.
+
 ## 2026-12-28 · When does weight sharing help?
 
 **Question.** Did the shared scalar make faster progress because sharing improves optimization, or because the step was larger?

@@ -17,6 +17,7 @@ This is a single-seed teaching run. Attention adds parameters, and changing weig
 | Question | Material | Implementation |
 |---|---|---|
 | Why do gradients add when weights are shared? | [First 20 minutes](START.md#the-first-20-minutes) | [Gradient discussion](conversations/2026-12-28.md#turn-03) |
+| Why can a cell retain a gradient while its forget gate learns slowly? | [LSTM derivation and inductive biases](labs/lstm-derivation.md) | [Manual backpropagation through time](labs/lstm_gradients.py) |
 | How much can one previous token predict? | [Cross-entropy and bigrams](labs/01-loss.md) | NumPy backward pass |
 | How can a position retrieve information? | [Causal attention](labs/02-attention.md) | Masked multi-head attention |
 | What does repeating a block cost? | [Decoder](labs/03-decoder.md) | RMSNorm, SwiGLU and three weight schedules |
