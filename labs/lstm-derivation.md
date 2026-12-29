@@ -143,6 +143,8 @@ Closing the output makes $h_t=0$ while $c_t=0.50$ remains. Holding and hiding th
 
 </details>
 
+<a id="gate-values"></a>
+
 ## 3. Where the gate values come from
 
 Return to column vectors. At position $t$, concatenate the previous visible state and the new token embedding,
@@ -158,7 +160,9 @@ W_k=[U_k\;\;V_k],\quad
 a_t^k=W_k z_t+b_k=U_k h_{t-1}+V_k x_t+b_k.
 $$
 
-Each row computes one scalar. $U_k$ is $H\times H$, $V_k$ is $H\times D$, and $b_k$ has $H$ entries. The four projections can be packed into one matrix multiplication. We use the order input, forget, candidate, output throughout the code.
+Each row computes one scalar [preactivation](../vocabulary/README.md#preactivation). $U_k$ is $H\times H$, $V_k$ is $H\times D$, and $b_k$ has $H$ entries. The four projections can be packed into one matrix multiplication. We use the order input, forget, candidate, output throughout the code.
+
+The [logistic sigmoid](../vocabulary/README.md#sigmoid) gives $\sigma(0)=0.5$. We use $o_t=0$ in Q4 as an idealized limit. [Appendix 2](../conversations/2026-12-29.md#turn-12) shows how a new observation can nearly close a gate even when the previous hidden value is nonzero.
 
 $$
 \begin{aligned}
@@ -230,6 +234,41 @@ $$
 **Inductive bias.** A coordinate can act like a leaky accumulator with an input-dependent rate. Different coordinates can operate on different timescales. There is no guarantee the optimizer discovers the right duration.
 
 For constant $0<f<1$, solve $f^n=1/2$ to get the half-life $n=\ln(1/2)/\ln f$. Keeping half a direct signal for 1,000 steps requires $f=2^{-1/1000}\approx0.999307$. Retaining a useful fact also depends on later writes, exposure and feedback.
+
+<a id="recall"></a>
+
+### 4.1 Can two different memories give the same final state?
+
+In [Q5](../conversations/2026-12-29.md#turn-13) the direct derivative is close to one. For any step $j$,
+
+$$
+P=\prod_{k=1}^T f_k=f_j\prod_{k\ne j}f_k\le f_j.
+$$
+
+Every factor is at most one, so a later forget gate cannot compensate for a small earlier factor. The signed writes in the sum above can still cancel the retained contribution. This is one example of [memory interference](../vocabulary/README.md#memory-interference).
+
+**Try it.** Start with two different cell values. Keep the forget gates constant with $f=0.99^{1/10000}$ and write nothing until the final step. Two different final inputs produce opposite candidates. Predict the two final values and their derivatives before running the block in a Python session with PyTorch.
+
+```python
+import torch
+
+steps = 10_000
+f = 0.99 ** (1 / steps)
+c0 = torch.tensor([0.5, -0.5], dtype=torch.float64, requires_grad=True)
+c = c0
+for _ in range(steps - 1):
+    c = f * c
+g = torch.tensor([-0.55, 0.55], dtype=torch.float64)
+c = f * c + 0.9 * g
+(dc,) = torch.autograd.grad(c.sum(), c0)
+print(c.detach().tolist(), dc.tolist())
+torch.testing.assert_close(c, torch.zeros_like(c), atol=1e-10, rtol=0)
+torch.testing.assert_close(dc, torch.full_like(dc, 0.99), atol=1e-10, rtol=0)
+```
+
+The two batch elements are independent, so differentiating their sum gives each element's derivative with respect to its own initial value. The final cell values agree to within floating-point precision and both derivatives are $0.99$ to the displayed tolerance. In exact arithmetic both final cells are zero, hence so are both hidden states. A decoder given only that final state cannot infer the original sign.
+
+This deterministic calculation uses the [cell update](#memory-gates) on CPU with fixed gates and candidates independent of $c_0$. It requires no training or random seed. A learned LSTM may use feedback or other coordinates to retain the sign. The example isolates what the direct derivative alone guarantees.
 
 ## 5. Learn the difference between two gradients
 

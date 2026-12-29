@@ -33,8 +33,10 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Inductive bias](#inductive-bias)
 - [Input gate](#input-gate)
 - [Invariance](#invariance)
+- [Logistic sigmoid](#sigmoid)
 - [Long short-term memory (LSTM)](#lstm)
 - [Loss](#loss)
+- [Memory interference](#memory-interference)
 - [N-gram](#n-gram)
 - [Non-identifiability](#non-identifiability)
 - [Optimizer step](#optimizer-step)
@@ -43,6 +45,7 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Parameter](#parameter)
 - [Parameter sharing (weight tying)](#parameter-sharing)
 - [Peephole connection](#peephole)
+- [Preactivation](#preactivation)
 - [Recurrent neural network (RNN)](#rnn)
 - [Regularization](#regularization)
 - [Tokenization](#tokenization)
@@ -278,6 +281,22 @@ The fraction of the candidate written to each cell coordinate.
 
 **Example** — An input gate of 0.2 and a candidate of −0.5 add −0.1 to the retained memory.
 
+<a id="preactivation"></a>
+
+### Preactivation
+
+The value just before an activation function is applied. For an LSTM gate it is the weighted sum of the current input and previous hidden state plus the bias.
+
+**Example** — With previous hidden value 0.5 and input −1, the output gate's preactivation is 2 × 0.5 + 6 × (−1) − 1 = −6.
+
+<a id="sigmoid"></a>
+
+### Logistic sigmoid
+
+The function σ(a) = 1 / (1 + exp(−a)). In exact arithmetic, every finite real input gives a value strictly between zero and one.
+
+**Example** — An output gate with preactivation −6 passes about 0.25% of the transformed cell value. At zero it passes 50%, and at +6 it passes about 99.75%.
+
 <a id="output-gate"></a>
 
 ### Output gate
@@ -301,6 +320,14 @@ A direct connection from a cell state to a gate calculation.
 A region where an activation function flattens near a limit. Changes in its input barely affect its output, and its local derivative is small.
 
 **Example** — With the output gate open, increasing the cell from 5 to 6 changes tanh from about 0.99991 to 0.99999. The cell grew by 1 while the hidden value barely moved.
+
+<a id="memory-interference"></a>
+
+### Memory interference
+
+Stored information becomes harder to retrieve when other information uses the same memory. In an LSTM, a later write can reinforce or cancel an earlier contribution in the same coordinate.
+
+**Example** — A retained value of 0.495 plus a write of −0.495 produces zero. The opposite pair also produces zero, so the final cell alone cannot reveal the original sign.
 
 <a id="convex-combination"></a>
 

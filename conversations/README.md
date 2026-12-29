@@ -9,6 +9,7 @@ The dated records preserve the learner's questions, partial derivations, correct
 ### LSTM
 
 1. [Why does the cell gradient have two terms?](2026-12-29.md#turn-07) · [Section 6.2](../labs/lstm-derivation.md#cell-gradient)
+2. [Can an output gate actually reach zero?](2026-12-29.md#turn-12) · [Section 3](../labs/lstm-derivation.md#gate-values) · [Q4](2026-12-29.md#turn-11)
 
 [Gate exercises](2026-12-29.md#turn-08) · [Memory and gate vocabulary](../vocabulary/README.md#lstm-gates) · [Gradient vocabulary](../vocabulary/README.md#recurrent-gradients)
 
@@ -16,5 +17,5 @@ The dated records preserve the learner's questions, partial derivations, correct
 
 | Date | Topics |
 |---|---|
-| [29 December 2026](2026-12-29.md) | [Parameter count](2026-12-29.md#turn-01) · [Time and sharing](2026-12-29.md#turn-02) · [Gradient accumulation](2026-12-29.md#turn-04) · [Forget gate](2026-12-29.md#turn-05) · [Full derivation](../labs/lstm-derivation.md) · [Visibility](2026-12-29.md#turn-08) · [Saturation](2026-12-29.md#turn-09) · [Coupled gates](2026-12-29.md#turn-10) |
+| [29 December 2026](2026-12-29.md) | [Parameter count](2026-12-29.md#turn-01) · [Time and sharing](2026-12-29.md#turn-02) · [Gradient accumulation](2026-12-29.md#turn-04) · [Forget gate](2026-12-29.md#turn-05) · [Full derivation](../labs/lstm-derivation.md) · [Visibility](2026-12-29.md#turn-08) · [Saturation](2026-12-29.md#turn-09) · [Coupled gates](2026-12-29.md#turn-10) · [Closed output](2026-12-29.md#turn-11) · [Recall](2026-12-29.md#turn-13) |
 | [28 December 2026](2026-12-28.md) | [Shared gradients](2026-12-28.md#turn-02) · [Inductive bias](2026-12-28.md#turn-10) · [Permutation experiment](2026-12-28.md#turn-12) · [N-grams](2026-12-28.md#turn-13) · [Recurrent memory](2026-12-28.md#turn-14) · [LSTM questions](2026-12-28.md#turn-19) |

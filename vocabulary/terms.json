@@ -183,6 +183,18 @@
         "example": "An input gate of 0.2 and a candidate of −0.5 add −0.1 to the retained memory."
       },
       {
+        "id": "preactivation",
+        "term": "Preactivation",
+        "definition": "The value just before an activation function is applied. For an LSTM gate it is the weighted sum of the current input and previous hidden state plus the bias.",
+        "example": "With previous hidden value 0.5 and input −1, the output gate's preactivation is 2 × 0.5 + 6 × (−1) − 1 = −6."
+      },
+      {
+        "id": "sigmoid",
+        "term": "Logistic sigmoid",
+        "definition": "The function σ(a) = 1 / (1 + exp(−a)). In exact arithmetic, every finite real input gives a value strictly between zero and one.",
+        "example": "An output gate with preactivation −6 passes about 0.25% of the transformed cell value. At zero it passes 50%, and at +6 it passes about 99.75%."
+      },
+      {
         "id": "output-gate",
         "term": "Output gate",
         "definition": "The factor controlling how much of the transformed cell state appears in the hidden state.",
@@ -199,6 +211,12 @@
         "term": "Activation saturation",
         "definition": "A region where an activation function flattens near a limit. Changes in its input barely affect its output, and its local derivative is small.",
         "example": "With the output gate open, increasing the cell from 5 to 6 changes tanh from about 0.99991 to 0.99999. The cell grew by 1 while the hidden value barely moved."
+      },
+      {
+        "id": "memory-interference",
+        "term": "Memory interference",
+        "definition": "Stored information becomes harder to retrieve when other information uses the same memory. In an LSTM, a later write can reinforce or cancel an earlier contribution in the same coordinate.",
+        "example": "A retained value of 0.495 plus a write of −0.495 produces zero. The opposite pair also produces zero, so the final cell alone cannot reveal the original sign."
       },
       {
         "id": "convex-combination",

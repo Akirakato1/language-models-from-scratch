@@ -1,12 +1,16 @@
 # Lab log
 
-**Next question** — [Q4](conversations/2026-12-29.md#turn-10). If $o_{50}=0$, can a loss at step 100 still send a gradient to $c_{50}$? Trace the pathway by hand. Q5 asks whether a preserved gradient guarantees accurate recall. The first open workbook exercise remains `examples` in [workbook.py](workbook.py).
+**Next question** — [Q5 follow-up](conversations/2026-12-29.md#turn-13). Start two cells at $0.5$ and $-0.5$. If both have identical gates and writes and the forget product is $0.99$, how far apart will their final values be? The first open workbook exercise remains `examples` in [workbook.py](workbook.py).
 
 ## 29 December 2026
 
 [Dialogue](conversations/2026-12-29.md) · [Manual backward pass](labs/lstm_gradients.py) · [Experiment](research/README.md#lstm-check)
 
-**Reading position** — [Gate exercises Q1–Q3](conversations/2026-12-29.md#turn-08) discussed. In [Appendix 1](conversations/2026-12-29.md#turn-07), the learner explained why contributions from both paths add. The tutor clarified which two time indices go together. [Resume the derivation at section 6.3](labs/lstm-derivation.md#split-memory).
+**Reading position** — [Gate exercises Q1–Q5](conversations/2026-12-29.md#turn-08) discussed. In [Appendix 1](conversations/2026-12-29.md#turn-07), the learner explained why contributions from both paths add. The tutor clarified which two time indices go together. [Resume the derivation at section 6.3](labs/lstm-derivation.md#split-memory).
+
+- **[Q5](conversations/2026-12-29.md#turn-13).** The learner correctly predicted that preserving the direct gradient cannot guarantee recall, but suggested that forget factors could compensate for each other. The tutor showed why each factor bounds the product from above. In a [10,000-step PyTorch example](labs/lstm-derivation.md#recall), different signed writes produced the same final memory with direct derivatives of $0.99$. Explaining what changes when the writes match remains open.
+
+- **[Q4](conversations/2026-12-29.md#turn-11).** The learner correctly predicted that the cell could still receive a gradient, then questioned whether a gate could actually reach zero. The tutor traced the cell-to-cell path and used a [two-input example](conversations/2026-12-29.md#turn-12) to distinguish a nearly closed gate from a zero hidden state. Independent tracing remains open.
 
 - **Learner reasoning on gates.** Distinguished a zero readout from unchanged memory after clarification, computed $c_{100}=50$ under fixed gates and recognized that $h_t$ approaches one. Explained that coupling saves the separate input-gate parameters and removes independent control of retention and writing.
 - **Tutor follow-up.** Showed why a zero hidden vector can still allow changing gates, and why the coupled version of Q2 stays at or below $0.5$. The [vocabulary appendix](vocabulary/README.md) includes [activation saturation](vocabulary/README.md#activation-saturation) and [coupled gates](vocabulary/README.md#cifg).
