@@ -37,7 +37,11 @@ Repeated transformations create a problem. A local factor of $0.9$ repeated 100 
 
 **Inductive bias.** Earlier observations can be summarized in a fixed-width, causal state. The same rule is useful at different positions. This is efficient for streams, but the model has to carry relevant information forward. The basic cell cannot directly revisit arbitrary earlier inputs.
 
+<a id="memory-gates"></a>
+
 ## 2. Build one coordinate of memory
+
+[Vocabulary for this section](../vocabulary/README.md#lstm-gates) · [Gate exercises](../conversations/2026-12-29.md#turn-08)
 
 Begin with a scalar register. The most conservative update is $c_t=c_{t-1}$. We will add three decisions to this identity. For a single coordinate, ordinary multiplication suffices.
 
@@ -89,6 +93,10 @@ The coefficient on each small change becomes a factor in backpropagation.
 | 0 | 1 | $c_t=g_t$ | Replace |
 | 1 | 1 | $c_t=c_{t-1}+g_t$ | Accumulate |
 
+The [coupled input and forget gate](../vocabulary/README.md#cifg) (CIFG) imposes $i_t+f_t=1$. [Greff et al., “LSTM Variants”](https://arxiv.org/pdf/1503.04069#page=5) compute $f_t$ from $i_t$. Our exercise computes $i_t$ from $f_t$. Both give the same constraint.
+
+For one coordinate the update is a [convex combination](../vocabulary/README.md#convex-combination). With $c_0=0$ and $g_t=0.5$, each update lies between the previous value and $0.5$. Thus even 100 writes cannot take the cell above $0.5$. Compare the [independent gates in Q2](../conversations/2026-12-29.md#turn-09).
+
 **Pause.** Could a cell rise from 0.8 to 1.3 in one step even though the candidate is bounded?
 
 <details>
@@ -111,7 +119,7 @@ $$
 \frac{\partial h_t}{\partial c_t}=o_t(1-\tanh^2(c_t)).
 $$
 
-**Inductive bias.** Stored information and communication can be controlled separately. The visible state stays bounded. Hiding a coordinate also reduces its immediate effect on the following gates because those gates read $h_t$. Even with an open output gate a large $|c_t|$ can saturate the readout.
+**Inductive bias.** Stored information and communication can be controlled separately. The visible state stays bounded. Hiding a coordinate also reduces its immediate effect on the following gates because those gates read $h_t$. Even with an open output gate, a large $|c_t|$ can cause [activation saturation](../vocabulary/README.md#activation-saturation) in the readout.
 
 ### 2.5 Run the same example forward
 
@@ -171,6 +179,8 @@ $$
 
 Zero weights give the same decisions every step. Learned nonzero weights let a different token or previous state change the gate values. The parameter $b_f$ can favor a longer or shorter default timescale without imposing a particular behavior on every sequence.
 
+<a id="parameter-count"></a>
+
 ### Revisit the parameter count
 
 At $D=300$ and $H=512$, your earlier 813 counts **one row plus its bias**. There are $512$ rows in each of four projections.
@@ -178,6 +188,8 @@ At $D=300$ and $H=512$, your earlier 813 counts **one row plus its bias**. There
 $$
 P=4H(H+D+1)=4\cdot512\cdot813=1{,}665{,}024.
 $$
+
+In [Q3](../conversations/2026-12-29.md#turn-10) we compute $i_t=1-f_t$ and remove the separate input-gate projection. That saves $512\cdot813=416{,}256$ parameters and leaves $1{,}248{,}768$ in the one-bias cell. The input still reaches the forget gate, the candidate and the output gate.
 
 PyTorch stores separate input and recurrent biases. Their sum enters the affine map, so the equivalent two-bias count is $4H(H+D+2)=1{,}667{,}072$. The two parameterizations can match at a given step. An optimizer updating both biases at the same learning rate can change their sum by a different amount.
 
@@ -279,6 +291,8 @@ $$
 
 Here $e_j$ is the one-hot target. The output head receives contributions $\bar l_t h_t^\top$ for $R$ and $\bar l_t$ for $b_y$. This is the same logit derivative as [Lab 1](01-loss.md).
 
+<a id="cell-gradient"></a>
+
 ### 6.2 Add both routes from the future
 
 Process $t=T,T-1,\ldots,1$. Let $r_t$ be the gradient that arrives at $h_t$ from the next step's four projections. Let $q_t$ be the gradient arriving at $c_t$ from the next step's direct memory path. Initialize $r_T=q_T=0$.
@@ -305,6 +319,10 @@ $$
 $$
 
 The addition in the second line is essential. Closing the output gate suppresses the current readout route, while $q_t$ can still carry a future learning signal.
+
+[Appendix 1 · Why does the cell gradient have two terms?](../conversations/2026-12-29.md#turn-07)
+
+<a id="split-memory"></a>
 
 ### 6.3 Split the memory update
 

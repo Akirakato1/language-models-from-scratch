@@ -1,0 +1,248 @@
+[
+  {
+    "id": "learning",
+    "title": "Parameters and optimization",
+    "lesson": "conversations/2026-12-28.md#turn-03",
+    "terms": [
+      {
+        "id": "parameter",
+        "term": "Parameter",
+        "definition": "A value the model learns during training. A weight or a bias is a parameter.",
+        "example": "In h = wx + b, training can adjust w and b. A new observation supplies x."
+      },
+      {
+        "id": "parameter-sharing",
+        "term": "Parameter sharing (weight tying)",
+        "definition": "Using the same trainable value in multiple places in a computation.",
+        "example": "An LSTM processes 1,000 tokens with the same forget-gate matrix. Each token can still produce a different gate value."
+      },
+      {
+        "id": "loss",
+        "term": "Loss",
+        "definition": "A scalar measure of prediction error used as the training objective.",
+        "example": "For half squared error, a prediction of 7 against a target of 5 gives (7 − 5)² / 2 = 2."
+      },
+      {
+        "id": "gradient",
+        "term": "Gradient",
+        "definition": "The collection of partial derivatives of a scalar function with respect to its inputs. It gives the local sensitivity to each input.",
+        "example": "In the two-weight exercise, the loss gradient [4, 6] predicts a change of about 0.06 if only the second weight increases by 0.01."
+      },
+      {
+        "id": "gradient-accumulation",
+        "term": "Gradient accumulation",
+        "definition": "Adding gradient contributions before a parameter update. Contributions from repeated uses of a shared parameter add by the chain rule. Training loops can also accumulate gradients across batches.",
+        "example": "Tying the two weights in the exercise gives a derivative of 4 + 6 = 10. Two contributions of 4 and −4 would cancel."
+      },
+      {
+        "id": "optimizer-step",
+        "term": "Optimizer step",
+        "definition": "One update of the trainable parameters using the computed gradients and the optimizer's rule.",
+        "example": "A sequence can use w at 1,000 positions before one gradient descent step changes w from 2 to 1.9 with gradient 10 and learning rate 0.01."
+      }
+    ]
+  },
+  {
+    "id": "generalization",
+    "title": "Inductive bias and generalization",
+    "lesson": "conversations/2026-12-28.md#turn-10",
+    "terms": [
+      {
+        "id": "inductive-bias",
+        "term": "Inductive bias",
+        "definition": "An assumption or preference built into a learning method that helps it choose among explanations consistent with the data.",
+        "example": "A convolution applies the same small detector across an image, favoring patterns that recur at different locations."
+      },
+      {
+        "id": "overfitting",
+        "term": "Overfitting",
+        "definition": "Fitting details specific to training data in a way that harms performance on new examples.",
+        "example": "After epoch 8, training loss keeps falling while loss on representative held-out examples consistently rises."
+      },
+      {
+        "id": "regularization",
+        "term": "Regularization",
+        "definition": "A technique that constrains or discourages particular solutions to improve generalization.",
+        "example": "Adding a penalty proportional to the sum of squared weights makes large weights more costly during training."
+      },
+      {
+        "id": "non-identifiability",
+        "term": "Non-identifiability",
+        "definition": "Different parameter settings give the same observable predictions, so those predictions alone cannot uniquely determine the parameters.",
+        "example": "For y = abx, the pairs (2, 3) and (1, 6) both predict 6x for every x."
+      },
+      {
+        "id": "invariance",
+        "term": "Invariance",
+        "definition": "A transformation of the input leaves the output unchanged.",
+        "example": "A classifier is invariant to a particular shift if shifting the dog in the image that way leaves its class scores unchanged."
+      },
+      {
+        "id": "equivariance",
+        "term": "Equivariance",
+        "definition": "Transforming the input produces a corresponding transformation of the output.",
+        "example": "With stride one and away from boundary effects, moving an edge two pixels right shifts a convolution's response two pixels right."
+      }
+    ]
+  },
+  {
+    "id": "language",
+    "title": "Language modeling and sequence order",
+    "lesson": "conversations/2026-12-28.md#turn-13",
+    "terms": [
+      {
+        "id": "tokenization",
+        "term": "Tokenization",
+        "definition": "Splitting text into the units a model processes, such as words or subwords.",
+        "example": "A word tokenizer could split “the dog chased” into “the”, “dog” and “chased”."
+      },
+      {
+        "id": "n-gram",
+        "term": "N-gram",
+        "definition": "A contiguous sequence of n units. A unigram uses one unit and a bigram uses two.",
+        "example": "“The dog chased the cat” and “The cat chased the dog” have the same lowercased unigram counts. Only the first contains the bigram “dog chased”."
+      },
+      {
+        "id": "embedding",
+        "term": "Embedding",
+        "definition": "A vector representation of a discrete item such as a token.",
+        "example": "Looking up the ID for “dog” in a 300-dimensional embedding table gives the LSTM a vector of 300 numbers."
+      }
+    ]
+  },
+  {
+    "id": "recurrent-models",
+    "title": "Recurrent models and sequence generation",
+    "lesson": "conversations/2026-12-28.md#turn-14",
+    "terms": [
+      {
+        "id": "rnn",
+        "term": "Recurrent neural network (RNN)",
+        "definition": "A network that repeatedly applies a shared update to the current input and the previous state.",
+        "example": "When processing “the key”, the second update receives the embedding of “key” and a state produced while reading “the”."
+      },
+      {
+        "id": "lstm",
+        "term": "Long short-term memory (LSTM)",
+        "definition": "A recurrent architecture with a cell state for storage and a hidden state for communicating a gated readout.",
+        "example": "A cell can retain a signal for a singular subject while several intervening words change the visible state."
+      },
+      {
+        "id": "gru",
+        "term": "Gated recurrent unit (GRU)",
+        "definition": "A recurrent cell with one state, an update gate that mixes old and proposed states, and a reset gate that regulates the previous state's role in the proposal.",
+        "example": "If the update assigns 0.8 to an old value of 1 and 0.2 to a proposal of 0, the new value is 0.8."
+      },
+      {
+        "id": "encoder-decoder",
+        "term": "Encoder–decoder",
+        "definition": "A model in which an encoder represents an input sequence and a decoder uses that representation to generate an output sequence.",
+        "example": "In the copy task, an encoder reads the digits 4, 2, 7. A decoder tries to emit 4, then 2, then 7."
+      },
+      {
+        "id": "additive-attention",
+        "term": "Additive attention (Bahdanau attention)",
+        "definition": "A mechanism that adds learned projections of a query and each source state, applies a nonlinearity and scores the result. Normalized scores weight the source states.",
+        "example": "For three source states, attention weights of 0.1, 0.8 and 0.1 give the second state the largest weight in the current context vector."
+      }
+    ]
+  },
+  {
+    "id": "lstm-gates",
+    "title": "LSTM memory and gates",
+    "lesson": "labs/lstm-derivation.md#memory-gates",
+    "terms": [
+      {
+        "id": "cell-state",
+        "term": "Cell state",
+        "definition": "The internal LSTM memory carried from one timestep to the next. It adds new content to the retained part of the old memory.",
+        "example": "Starting at zero and retaining everything while adding 0.5 per step gives a cell value of 50 after 100 steps."
+      },
+      {
+        "id": "hidden-state",
+        "term": "Hidden state",
+        "definition": "In this LSTM, the vector exposed to the next gate computations and to the output head. It is the output gate times the hyperbolic tangent of the cell, coordinate by coordinate.",
+        "example": "With an open output gate and cell value 0.5, the hidden value is tanh(0.5) ≈ 0.462."
+      },
+      {
+        "id": "forget-gate",
+        "term": "Forget gate",
+        "definition": "The fraction of each old cell value retained in the next update.",
+        "example": "A forget value of 0.75 retains 0.6 from a previous cell value of 0.8, before any new write."
+      },
+      {
+        "id": "candidate",
+        "term": "Candidate state",
+        "definition": "The proposed signed content, usually written gₜ, that the input gate scales before adding it to memory.",
+        "example": "A proposal of −0.5 can reduce a positive stored value. Its actual contribution depends on the input gate."
+      },
+      {
+        "id": "input-gate",
+        "term": "Input gate",
+        "definition": "The fraction of the candidate written to each cell coordinate.",
+        "example": "An input gate of 0.2 and a candidate of −0.5 add −0.1 to the retained memory."
+      },
+      {
+        "id": "output-gate",
+        "term": "Output gate",
+        "definition": "The factor controlling how much of the transformed cell state appears in the hidden state.",
+        "example": "An ideal gate of zero gives the same hidden value, zero, for cell values of 0.8 and −0.8."
+      },
+      {
+        "id": "peephole",
+        "term": "Peephole connection",
+        "definition": "A direct connection from a cell state to a gate calculation.",
+        "example": "A forget gate with a peephole from the previous cell can use that cell value even when the previous hidden state is zero."
+      },
+      {
+        "id": "activation-saturation",
+        "term": "Activation saturation",
+        "definition": "A region where an activation function flattens near a limit. Changes in its input barely affect its output, and its local derivative is small.",
+        "example": "With the output gate open, increasing the cell from 5 to 6 changes tanh from about 0.99991 to 0.99999. The cell grew by 1 while the hidden value barely moved."
+      },
+      {
+        "id": "convex-combination",
+        "term": "Convex combination",
+        "definition": "A weighted sum with nonnegative weights that add to one. For two scalar inputs the result lies between them.",
+        "example": "Mixing 0.8 and 0.4 with weights 0.75 and 0.25 gives 0.7. In an LSTM, each coordinate can use its own weights."
+      },
+      {
+        "id": "cifg",
+        "term": "Coupled input and forget gate (CIFG)",
+        "definition": "An LSTM variant that sets one gate to the complement of the other. In this exercise the input gate is 1 − f, so writing more requires retaining less in the same coordinate.",
+        "example": "With old memory 0.5 and candidate 0.5 every mixture gives 0.5. Independent gates can keep 0.5 and add 0.5 to reach 1."
+      }
+    ]
+  },
+  {
+    "id": "recurrent-gradients",
+    "title": "Gradients through time",
+    "lesson": "labs/lstm-derivation.md#cell-gradient",
+    "terms": [
+      {
+        "id": "bptt",
+        "term": "Backpropagation through time (BPTT)",
+        "definition": "Applying the chain rule backward through an unrolled recurrent network and summing contributions to each shared parameter.",
+        "example": "In a two-step RNN, a loss on step two can contribute to the shared weight through its use at step two and through the state produced at step one."
+      },
+      {
+        "id": "direct-memory-path",
+        "term": "Direct memory path",
+        "definition": "The chain of cell-to-cell connections through the LSTM's retention terms. Its derivative is the product of the forget values along that route.",
+        "example": "Two successive forget values of 0.8 and 0.5 transmit a factor of 0.4 along this path. Feedback through the hidden state can add other contributions."
+      },
+      {
+        "id": "vanishing-gradient",
+        "term": "Vanishing gradient",
+        "definition": "A gradient that shrinks over many operations, leaving earlier computations with a weak learning signal.",
+        "example": "Multiplying by 0.9 at each of 100 steps leaves about 0.0000266 of the original gradient along that path."
+      },
+      {
+        "id": "exploding-gradient",
+        "term": "Exploding gradient",
+        "definition": "A gradient that grows excessively across many operations and can destabilize parameter updates.",
+        "example": "A local derivative of 1.1 repeated 100 times multiplies a gradient by about 13,781."
+      }
+    ]
+  }
+]

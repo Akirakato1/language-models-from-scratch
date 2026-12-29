@@ -1,10 +1,15 @@
 # Lab log
 
-**Next question** — At a step with a closed output gate, can loss from a later step still change the current write? Trace one route by hand in the [LSTM derivation](labs/lstm-derivation.md) before checking the answer. The first open workbook exercise remains `examples` in [workbook.py](workbook.py).
+**Next question** — [Q4](conversations/2026-12-29.md#turn-10). If $o_{50}=0$, can a loss at step 100 still send a gradient to $c_{50}$? Trace the pathway by hand. Q5 asks whether a preserved gradient guarantees accurate recall. The first open workbook exercise remains `examples` in [workbook.py](workbook.py).
 
 ## 29 December 2026
 
 [Dialogue](conversations/2026-12-29.md) · [Manual backward pass](labs/lstm_gradients.py) · [Experiment](research/README.md#lstm-check)
+
+**Reading position** — [Gate exercises Q1–Q3](conversations/2026-12-29.md#turn-08) discussed. In [Appendix 1](conversations/2026-12-29.md#turn-07), the learner explained why contributions from both paths add. The tutor clarified which two time indices go together. [Resume the derivation at section 6.3](labs/lstm-derivation.md#split-memory).
+
+- **Learner reasoning on gates.** Distinguished a zero readout from unchanged memory after clarification, computed $c_{100}=50$ under fixed gates and recognized that $h_t$ approaches one. Explained that coupling saves the separate input-gate parameters and removes independent control of retention and writing.
+- **Tutor follow-up.** Showed why a zero hidden vector can still allow changing gates, and why the coupled version of Q2 stays at or below $0.5$. The [vocabulary appendix](vocabulary/README.md) includes [activation saturation](vocabulary/README.md#activation-saturation) and [coupled gates](vocabulary/README.md#cifg).
 
 - **Learner reasoning.** Found the 812 input features and 813 parameters of one affine row. The tutor corrected the initial single-output interpretation to 512 rows per projection. The learner subsequently explained why a longer sequence reuses the same weights and identified the forget gate as the direct cell derivative with the gates fixed.
 - **Tutor demonstration.** Compared manual backpropagation with autograd and finite differences. A separate two-step example showed how the hidden-state feedback path changes the full derivative even with identical forget gates.
@@ -27,6 +32,7 @@ The notebook and numerical baselines are tutor-provided demonstrations. The work
 
 - [x] Calculate the two independent gradient contributions, 4 and 6.
 - [x] Identify the direct LSTM cell derivative when gate values are fixed.
+- [x] Explain the trade-off between retaining and writing with coupled LSTM gates.
 - [ ] Trace both recurrent gradient paths independently across two steps.
 - [ ] Explain why the tied scalar receives their sum without looking at the notes.
 - [ ] Derive the bigram limit without running code. Pass Lab 1.

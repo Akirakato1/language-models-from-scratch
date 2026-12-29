@@ -2,7 +2,7 @@
 
 A research notebook for revisiting graduate AI, implementing language models and testing design decisions found in frontier systems. The central question is **when does reusing computation improve a model under a fixed resource budget?** GLM-5.4 provides the motivating case. The experiments use small models trained from scratch.
 
-[Current progress](journal.md) · [Study dialogue](conversations/README.md) · [Research notes](research/README.md) · [28-week roadmap](ROADMAP.md)
+[Current progress](journal.md) · [Study dialogue](conversations/README.md) · [Vocabulary](vocabulary/README.md) · [Research notes](research/README.md) · [28-week roadmap](ROADMAP.md)
 
 ## Start with a result
 
