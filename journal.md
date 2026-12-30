@@ -1,13 +1,14 @@
 # Lab log
 
-**Next question** — [Coupled gate bound](conversations/2026-12-30.md#turn-04). For $c_{t-1}=0.5$ and limiting candidate $g_t=-1$, how low must $f_t$ fall to reverse the cell's sign in one step? The first open workbook exercise remains `examples` in [workbook.py](workbook.py).
+**Next question** — [GRU exercise 1](conversations/2026-12-30.md#turn-05). What goes wrong if the reset gate also multiplies the old state in the final update? The first open workbook exercise remains `examples` in [workbook.py](workbook.py).
 
 ## 30 December 2026
 
 - **[Q5 follow-up](conversations/2026-12-30.md#turn-01).** The learner predicted a zero difference. The tutor showed how subtracting identical writes leaves a gap of $0.99$ from the different initial states.
 - **[Section 6.3 practice](conversations/2026-12-30.md#turn-03).** The learner calculated the direct gradient $1.98$ and preactivation gradient $0.0099$ correctly. They recognized stronger retention and associated it with retaining weights and competition for new writes. The tutor distinguished sequence state from shared parameters and showed that an independent input gate can still reverse the cell's sign.
 - **[Tutor verification](labs/lstm-derivation.md#forget-practice).** With a fixed upstream gradient of $2$, PyTorch reproduced both numbers. The example isolates one step and says nothing about accuracy on unseen data.
-- **[Coupled gate exercise](conversations/2026-12-30.md#turn-04).** The learner used the minimum candidate to conclude that the cell stays positive at $f_t=0.99$. The tutor computed the lower bound of $0.485$ and explained how the current input can also change the gate. Deriving the threshold for a sign reversal remains open.
+- **[Coupled gate exercise](conversations/2026-12-30.md#turn-04).** The learner used the minimum candidate to conclude that the cell stays positive at $f_t=0.99$. The tutor computed the lower bound of $0.485$. The learner then correctly gave the [strict threshold](conversations/2026-12-30.md#turn-05) of $f_t<2/3$ for the limiting candidate.
+- **[GRU introduction](conversations/2026-12-30.md#turn-05).** The tutor reran the [notebook](labs/recurrent-memory.ipynb) setup and one-step cell checks with seed 17 on CPU. Both reference updates matched PyTorch on those inputs. The learner's first GRU trace, independent implementation of both cells and two-step gradient trace are still open.
 
 ## 29 December 2026
 

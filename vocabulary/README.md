@@ -9,6 +9,7 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Language modeling and sequence order](#language)
 - [Recurrent models and sequence generation](#recurrent-models)
 - [LSTM memory and gates](#lstm-gates)
+- [GRU reset and update gates](#gru-gates)
 - [Gradients through time](#recurrent-gradients)
 
 ## Alphabetical index
@@ -51,7 +52,9 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Recurrent neural network (RNN)](#rnn)
 - [Recurrent state](#recurrent-state)
 - [Regularization](#regularization)
+- [Reset gate (GRU)](#gru-reset-gate)
 - [Tokenization](#tokenization)
+- [Update gate (GRU)](#gru-update-gate)
 - [Upstream gradient](#upstream-gradient)
 - [Vanishing gradient](#vanishing-gradient)
 
@@ -364,6 +367,28 @@ A weighted sum with nonnegative weights that add to one. For two scalar inputs t
 An LSTM variant that sets one gate to the complement of the other. In this exercise the input gate is 1 − f, so writing more requires retaining less in the same coordinate.
 
 **Example** — With old memory 0.5 and candidate 0.5 every mixture gives 0.5. Independent gates can keep 0.5 and add 0.5 to reach 1.
+
+<a id="gru-gates"></a>
+
+## GRU reset and update gates
+
+[Review the lesson](../conversations/2026-12-30.md#turn-05)
+
+<a id="gru-reset-gate"></a>
+
+### Reset gate (GRU)
+
+In the notebook's GRU, this gate scales the transformed previous state inside the candidate calculation.
+
+**Example** — If the recurrent projection for one coordinate is −0.8 and its reset gate is 0.25, it contributes −0.2 to the candidate before tanh.
+
+<a id="gru-update-gate"></a>
+
+### Update gate (GRU)
+
+The gate that mixes the old state and candidate coordinate by coordinate. In the PyTorch convention, z weights the old state and 1 − z weights the candidate.
+
+**Example** — With z = 0.75, an old value of 0.6 and a candidate of −0.2 give a new value of 0.75 × 0.6 + 0.25 × (−0.2) = 0.4.
 
 <a id="recurrent-gradients"></a>
 
