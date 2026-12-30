@@ -56,6 +56,7 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Tokenization](#tokenization)
 - [Update gate (GRU)](#gru-update-gate)
 - [Upstream gradient](#upstream-gradient)
+- [Vanilla recurrent neural network](#vanilla-rnn)
 - [Vanishing gradient](#vanishing-gradient)
 
 <a id="learning"></a>
@@ -217,6 +218,14 @@ A vector representation of a discrete item such as a token.
 A network that repeatedly applies a shared update to the current input and the previous state.
 
 **Example** — When processing “the key”, the second update receives the embedding of “key” and a state produced while reading “the”.
+
+<a id="vanilla-rnn"></a>
+
+### Vanilla recurrent neural network
+
+A basic RNN that combines an input projection and a previous-state projection, then applies an activation to get its next hidden state. It has no separate reset or update gates.
+
+**Example** — A scalar vanilla RNN could use hₜ = tanh(2xₜ + 0.5hₜ₋₁). The same weights govern every step.
 
 <a id="lstm"></a>
 

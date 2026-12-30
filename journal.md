@@ -1,6 +1,6 @@
 # Lab log
 
-**Next question** — [GRU exercise 1](conversations/2026-12-30.md#turn-05). What goes wrong if the reset gate also multiplies the old state in the final update? The first open workbook exercise remains `examples` in [workbook.py](workbook.py).
+**Next question** — [GRU exercise 2](conversations/2026-12-30.md#turn-06). With the input and gates fixed, how does an extra reset change the derivative with respect to the old hidden state? The first open workbook exercise remains `examples` in [workbook.py](workbook.py).
 
 ## 30 December 2026
 
@@ -8,7 +8,8 @@
 - **[Section 6.3 practice](conversations/2026-12-30.md#turn-03).** The learner calculated the direct gradient $1.98$ and preactivation gradient $0.0099$ correctly. They recognized stronger retention and associated it with retaining weights and competition for new writes. The tutor distinguished sequence state from shared parameters and showed that an independent input gate can still reverse the cell's sign.
 - **[Tutor verification](labs/lstm-derivation.md#forget-practice).** With a fixed upstream gradient of $2$, PyTorch reproduced both numbers. The example isolates one step and says nothing about accuracy on unseen data.
 - **[Coupled gate exercise](conversations/2026-12-30.md#turn-04).** The learner used the minimum candidate to conclude that the cell stays positive at $f_t=0.99$. The tutor computed the lower bound of $0.485$. The learner then correctly gave the [strict threshold](conversations/2026-12-30.md#turn-05) of $f_t<2/3$ for the limiting candidate.
-- **[GRU introduction](conversations/2026-12-30.md#turn-05).** The tutor reran the [notebook](labs/recurrent-memory.ipynb) setup and one-step cell checks with seed 17 on CPU. Both reference updates matched PyTorch on those inputs. The learner's first GRU trace, independent implementation of both cells and two-step gradient trace are still open.
+- **[GRU introduction](conversations/2026-12-30.md#turn-05).** The tutor reran the [notebook](labs/recurrent-memory.ipynb) setup and one-step cell checks with seed 17 on CPU. Both reference updates matched PyTorch on those inputs. Independent implementation of both cells and the two-step gradient trace remain open.
+- **[GRU exercise 1](conversations/2026-12-30.md#turn-06).** The learner identified the two terms that a zero reset removes in the modified code, then predicted permanent loss of recurrence. The tutor supplied the numerical outputs and [verified over three steps](research/README.md#gru-reset) that the modified state can accept and carry new information. The learner has yet to trace the gradients independently.
 
 ## 29 December 2026
 

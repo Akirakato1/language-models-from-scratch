@@ -128,6 +128,12 @@
         "example": "When processing “the key”, the second update receives the embedding of “key” and a state produced while reading “the”."
       },
       {
+        "id": "vanilla-rnn",
+        "term": "Vanilla recurrent neural network",
+        "definition": "A basic RNN that combines an input projection and a previous-state projection, then applies an activation to get its next hidden state. It has no separate reset or update gates.",
+        "example": "A scalar vanilla RNN could use hₜ = tanh(2xₜ + 0.5hₜ₋₁). The same weights govern every step."
+      },
+      {
         "id": "lstm",
         "term": "Long short-term memory (LSTM)",
         "definition": "A recurrent architecture with a cell state for storage and a hidden state for communicating a gated readout.",

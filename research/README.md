@@ -2,6 +2,22 @@
 
 [Progress](../journal.md) · [Discussion](../conversations/README.md) · [Reference experiments](../reference-runs.md)
 
+<a id="gru-reset"></a>
+
+## 2026-12-30 · Does a zero reset keep a GRU at zero?
+
+**Question.** The [modified update](../conversations/2026-12-30.md#turn-06) uses $r_t$ in the final sum as well as inside the candidate, replacing the standard $z_t h_{t-1}$ with $z_t r_t h_{t-1}$. Can the state become nonzero again after the extra reset erases it?
+
+**Method.** From the project root run `python labs/gru_reset.py`. The [scalar trace](../labs/gru_reset.py) follows the [notebook](../labs/recurrent-memory.ipynb) and [GRUCell equations](https://docs.pytorch.org/docs/2.9/generated/torch.nn.GRUCell.html). Both versions start at $0.8$ and use $n_t=\tanh(x_n+r_t h_{t-1})$ with the identity recurrent projection. They receive the same gate values and projected inputs, then each uses its own previous state. This deterministic CPU test uses Python's math library. There is no training, dataset or random seed.
+
+| Step | Projected input | Reset | Update | Standard state | Modified state |
+|---|---:|---:|---:|---:|---:|
+| $t$ | $0$ | 0 | 0.9 | 0.720000 | 0.000000 |
+| $t+1$ | $\tanh^{-1}(0.6)$ | 0 | 0.5 | 0.660000 | 0.300000 |
+| $t+2$ | $0$ | 0.5 | 0.5 | 0.489260 | 0.149443 |
+
+**Interpretation.** At $t+1$ the new input supplies a candidate of $0.6$. At $t+2$ the modified version retains $0.5(0.5)(0.3)=0.075$ directly and adds $0.5\tanh(0.15)$ through the candidate. The original information lost at $t$ stays lost. We supply gates by hand, using zero as an idealized limit. This isolates the two update rules and makes no prediction about the gates a trained model would learn.
+
 <a id="lstm-check"></a>
 
 ## 2026-12-29 · Is the full LSTM derivative the forget-gate product?
