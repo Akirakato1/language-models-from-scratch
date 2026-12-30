@@ -10,6 +10,7 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Recurrent models and sequence generation](#recurrent-models)
 - [LSTM memory and gates](#lstm-gates)
 - [GRU reset and update gates](#gru-gates)
+- [Recurrent models, representation and training](#rnn-equivalence)
 - [Gradients through time](#recurrent-gradients)
 
 ## Alphabetical index
@@ -26,17 +27,21 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Encoder–decoder](#encoder-decoder)
 - [Equivariance](#equivariance)
 - [Exploding gradient](#exploding-gradient)
+- [Expressive power](#expressive-power)
 - [Forget gate](#forget-gate)
 - [Gated recurrent unit (GRU)](#gru)
 - [Generalization](#model-generalization)
 - [Gradient](#gradient)
 - [Gradient accumulation](#gradient-accumulation)
+- [Greedy decoding](#greedy-decoding)
 - [Hidden state](#hidden-state)
 - [Inductive bias](#inductive-bias)
 - [Input gate](#input-gate)
 - [Invariance](#invariance)
+- [Jacobian matrix](#jacobian)
 - [Local derivative](#local-derivative)
 - [Logistic sigmoid](#sigmoid)
+- [Logits](#logits)
 - [Long short-term memory (LSTM)](#lstm)
 - [Loss](#loss)
 - [Memory interference](#memory-interference)
@@ -52,12 +57,15 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Recurrent neural network (RNN)](#rnn)
 - [Recurrent state](#recurrent-state)
 - [Regularization](#regularization)
+- [Reparameterization](#reparameterization)
 - [Reset gate (GRU)](#gru-reset-gate)
+- [Teacher forcing](#teacher-forcing)
 - [Tokenization](#tokenization)
 - [Update gate (GRU)](#gru-update-gate)
 - [Upstream gradient](#upstream-gradient)
 - [Vanilla recurrent neural network](#vanilla-rnn)
 - [Vanishing gradient](#vanishing-gradient)
+- [Xavier uniform initialization](#xavier-uniform)
 
 <a id="learning"></a>
 
@@ -398,6 +406,68 @@ In the notebook's GRU, this gate scales the transformed previous state inside th
 The gate that mixes the old state and candidate coordinate by coordinate. In the PyTorch convention, z weights the old state and 1 − z weights the candidate.
 
 **Example** — With z = 0.75, an old value of 0.6 and a candidate of −0.2 give a new value of 0.75 × 0.6 + 0.25 × (−0.2) = 0.4.
+
+<a id="rnn-equivalence"></a>
+
+## Recurrent models, representation and training
+
+[Review the lesson](../research/zero-reset.md)
+
+<a id="expressive-power"></a>
+
+### Expressive power
+
+The functions an architecture can represent for some choice of its parameters.
+
+**Example** — A modified cell can encode a tanh RNN exactly even if a particular training run never finds that solution.
+
+<a id="reparameterization"></a>
+
+### Reparameterization
+
+A change in how parameters describe a function. Corresponding settings can give identical predictions and different gradients in their own coordinates.
+
+**Example** — Representing a weight W by A = −2W changes the derivative of the same loss with respect to A by a factor of −1/2.
+
+<a id="jacobian"></a>
+
+### Jacobian matrix
+
+A matrix of partial derivatives. Entry (i, j) measures how output i changes locally when input j changes.
+
+**Example** — For a 24-dimensional recurrent state, the derivative of the final state with respect to the initial state is a 24 × 24 Jacobian.
+
+<a id="logits"></a>
+
+### Logits
+
+The scores a classifier or language model produces before converting them into probabilities.
+
+**Example** — In the five-symbol experiment, each output step produces five logits, one per possible next symbol.
+
+<a id="teacher-forcing"></a>
+
+### Teacher forcing
+
+Training a sequence generator by supplying the true previous output as the next input.
+
+**Example** — If the target starts with 3, 1 and the model predicts 4 first, the next training input is still 3.
+
+<a id="greedy-decoding"></a>
+
+### Greedy decoding
+
+Choosing the highest-scoring output at each generation step and feeding that choice into the next step.
+
+**Example** — If 4 has the largest first-step score, the copy model emits 4 and uses it as its next input.
+
+<a id="xavier-uniform"></a>
+
+### Xavier uniform initialization
+
+A method of drawing initial weights from a symmetric uniform distribution whose width depends on both input and output dimensions.
+
+**Example** — For a 24 × 24 matrix with unit gain, the endpoints are ±√(6 / 48), approximately ±0.354.
 
 <a id="recurrent-gradients"></a>
 

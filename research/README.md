@@ -2,6 +2,10 @@
 
 [Progress](../journal.md) · [Discussion](../conversations/README.md) · [Reference experiments](../reference-runs.md)
 
+## 2026-12-30 · What can the modified GRU learn at the same parameter budget?
+
+The [derivation and experiment](zero-reset.md) show how to encode a tanh RNN exactly, compare the state and weight gradients, and test first-symbol recall and sequence copying with 941 trainable parameters per model.
+
 <a id="gru-reset"></a>
 
 ## 2026-12-30 · Does a zero reset keep a GRU at zero?

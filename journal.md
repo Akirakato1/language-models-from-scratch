@@ -1,8 +1,10 @@
 # Lab log
 
-**Next question** — [GRU exercise 2](conversations/2026-12-30.md#turn-06). With the input and gates fixed, how does an extra reset change the derivative with respect to the old hidden state? The first open workbook exercise remains `examples` in [workbook.py](workbook.py).
+**Reading position** — [The learner's equal-budget hypothesis](conversations/2026-12-30.md#turn-07). [GRU exercise 2](conversations/2026-12-30.md#turn-06) is paused. When we resume, compare the previous-state derivatives with the gates held fixed. The first open workbook exercise remains `examples` in [workbook.py](workbook.py).
 
 ## 30 December 2026
+
+- **[Research question](conversations/2026-12-30.md#turn-07).** The learner proposed that losing the direct memory path could lead to similar predictive performance at a fixed parameter budget and clarified that the intended comparison was task performance. The tutor derived an exact state encoding and [tested it](research/zero-reset.md#results). The modified cell learned the short recall and copying tasks about as well as a vanilla RNN with that initialization, but fell far behind with ordinary random initialization. This pattern repeated on a second split. The derivation and training runs are tutor demonstrations.
 
 - **[Q5 follow-up](conversations/2026-12-30.md#turn-01).** The learner predicted a zero difference. The tutor showed how subtracting identical writes leaves a gap of $0.99$ from the different initial states.
 - **[Section 6.3 practice](conversations/2026-12-30.md#turn-03).** The learner calculated the direct gradient $1.98$ and preactivation gradient $0.0099$ correctly. They recognized stronger retention and associated it with retaining weights and competition for new writes. The tutor distinguished sequence state from shared parameters and showed that an independent input gate can still reverse the cell's sign.

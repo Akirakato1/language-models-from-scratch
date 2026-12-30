@@ -270,6 +270,55 @@
     ]
   },
   {
+    "id": "rnn-equivalence",
+    "title": "Recurrent models, representation and training",
+    "lesson": "research/zero-reset.md",
+    "terms": [
+      {
+        "id": "expressive-power",
+        "term": "Expressive power",
+        "definition": "The functions an architecture can represent for some choice of its parameters.",
+        "example": "A modified cell can encode a tanh RNN exactly even if a particular training run never finds that solution."
+      },
+      {
+        "id": "reparameterization",
+        "term": "Reparameterization",
+        "definition": "A change in how parameters describe a function. Corresponding settings can give identical predictions and different gradients in their own coordinates.",
+        "example": "Representing a weight W by A = −2W changes the derivative of the same loss with respect to A by a factor of −1/2."
+      },
+      {
+        "id": "jacobian",
+        "term": "Jacobian matrix",
+        "definition": "A matrix of partial derivatives. Entry (i, j) measures how output i changes locally when input j changes.",
+        "example": "For a 24-dimensional recurrent state, the derivative of the final state with respect to the initial state is a 24 × 24 Jacobian."
+      },
+      {
+        "id": "logits",
+        "term": "Logits",
+        "definition": "The scores a classifier or language model produces before converting them into probabilities.",
+        "example": "In the five-symbol experiment, each output step produces five logits, one per possible next symbol."
+      },
+      {
+        "id": "teacher-forcing",
+        "term": "Teacher forcing",
+        "definition": "Training a sequence generator by supplying the true previous output as the next input.",
+        "example": "If the target starts with 3, 1 and the model predicts 4 first, the next training input is still 3."
+      },
+      {
+        "id": "greedy-decoding",
+        "term": "Greedy decoding",
+        "definition": "Choosing the highest-scoring output at each generation step and feeding that choice into the next step.",
+        "example": "If 4 has the largest first-step score, the copy model emits 4 and uses it as its next input."
+      },
+      {
+        "id": "xavier-uniform",
+        "term": "Xavier uniform initialization",
+        "definition": "A method of drawing initial weights from a symmetric uniform distribution whose width depends on both input and output dimensions.",
+        "example": "For a 24 × 24 matrix with unit gain, the endpoints are ±√(6 / 48), approximately ±0.354."
+      }
+    ]
+  },
+  {
     "id": "recurrent-gradients",
     "title": "Gradients through time",
     "lesson": "labs/lstm-derivation.md#cell-gradient",
