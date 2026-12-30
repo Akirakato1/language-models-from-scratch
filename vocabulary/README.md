@@ -27,12 +27,14 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Exploding gradient](#exploding-gradient)
 - [Forget gate](#forget-gate)
 - [Gated recurrent unit (GRU)](#gru)
+- [Generalization](#model-generalization)
 - [Gradient](#gradient)
 - [Gradient accumulation](#gradient-accumulation)
 - [Hidden state](#hidden-state)
 - [Inductive bias](#inductive-bias)
 - [Input gate](#input-gate)
 - [Invariance](#invariance)
+- [Local derivative](#local-derivative)
 - [Logistic sigmoid](#sigmoid)
 - [Long short-term memory (LSTM)](#lstm)
 - [Loss](#loss)
@@ -47,8 +49,10 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Peephole connection](#peephole)
 - [Preactivation](#preactivation)
 - [Recurrent neural network (RNN)](#rnn)
+- [Recurrent state](#recurrent-state)
 - [Regularization](#regularization)
 - [Tokenization](#tokenization)
+- [Upstream gradient](#upstream-gradient)
 - [Vanishing gradient](#vanishing-gradient)
 
 <a id="learning"></a>
@@ -118,6 +122,14 @@ One update of the trainable parameters using the computed gradients and the opti
 An assumption or preference built into a learning method that helps it choose among explanations consistent with the data.
 
 **Example** — A convolution applies the same small detector across an image, favoring patterns that recur at different locations.
+
+<a id="model-generalization"></a>
+
+### Generalization
+
+How well a trained model performs on examples it did not see during training.
+
+**Example** — To test whether an LSTM has learned subject–verb agreement, evaluate it on unseen sentences with intervening nouns. A high forget gate value on one training sentence cannot establish that ability.
 
 <a id="overfitting"></a>
 
@@ -241,6 +253,14 @@ A mechanism that adds learned projections of a query and each source state, appl
 
 [Review the lesson](../labs/lstm-derivation.md#memory-gates)
 
+<a id="recurrent-state"></a>
+
+### Recurrent state
+
+The values a recurrent network carries from one timestep to the next for a particular sequence. In a standard LSTM these are the cell state and the hidden state.
+
+**Example** — While reading “the key to the cabinets”, an LSTM can update its state after every word even when all its learned weights are fixed.
+
 <a id="cell-state"></a>
 
 ### Cell state
@@ -358,6 +378,22 @@ An LSTM variant that sets one gate to the complement of the other. In this exerc
 Applying the chain rule backward through an unrolled recurrent network and summing contributions to each shared parameter.
 
 **Example** — In a two-step RNN, a loss on step two can contribute to the shared weight through its use at step two and through the state produced at step one.
+
+<a id="upstream-gradient"></a>
+
+### Upstream gradient
+
+The loss derivative arriving at the output of an operation during backpropagation. It includes contributions from all later uses of that output.
+
+**Example** — If the loss derivative arriving at the cell is 2 and the forget gate is 0.5, the direct path sends 2 × 0.5 = 1 back to the previous cell.
+
+<a id="local-derivative"></a>
+
+### Local derivative
+
+The derivative of one operation's output with respect to one input, holding the other inputs to that operation fixed.
+
+**Example** — For the product f × c, the local derivative with respect to f is c. If c is 0.5, an upstream gradient of 2 sends a gradient of 1 to f.
 
 <a id="direct-memory-path"></a>
 

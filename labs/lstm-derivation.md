@@ -378,6 +378,39 @@ $$
 
 $q_{t-1}$ is the direct contribution only. At the next backward iteration we add the contribution through $h_{t-1}$.
 
+<a id="forget-practice"></a>
+
+**Practice · One step through the forget gate.** Take $c_{t-1}=0.5$, a fixed write of $0.1$ and an [upstream gradient](../vocabulary/README.md#upstream-gradient) of $\bar c_t=2$. At $f_t=0.5$ the direct path sends $2(0.5)=1$ to the previous cell. The gradient reaching $f_t$ is also $2(0.5)=1$, this time because the old cell is $0.5$. The [local derivative](../vocabulary/README.md#local-derivative) of the sigmoid is $0.5(1-0.5)$, giving a forget preactivation gradient of $0.25$.
+
+Predict both the direct cell gradient and the forget preactivation gradient when $f_t=0.99$. Change only the gate. [Study question](../conversations/2026-12-30.md#turn-02)
+
+<details>
+<summary>Check your prediction with PyTorch</summary>
+
+Run this in a Python session with PyTorch. The scalar loss $L=2c_t$ supplies the same incoming gradient in both trials. The old cell and the forget score are independent inputs here, isolating these two paths from hidden-state feedback. The example uses CPU tensors and no randomness.
+
+```python
+import math
+import torch
+
+for f in (0.5, 0.99):
+    old = torch.tensor(0.5, dtype=torch.float64, requires_grad=True)
+    score = torch.tensor(math.log(f / (1 - f)), dtype=torch.float64, requires_grad=True)
+    gate = score.sigmoid()
+    cell = gate * old + 0.1
+    d_old, d_gate, d_score = torch.autograd.grad(2 * cell, (old, gate, score))
+    print(f"f={f:.2f}  direct={d_old.item():.4f}  gate={d_gate.item():.4f}  score={d_score.item():.4f}")
+```
+
+| Forget value | Direct gradient to the old cell | Gradient to the gate output | Gradient to the preactivation |
+|---:|---:|---:|---:|
+| 0.5 | 1 | 1 | 0.25 |
+| 0.99 | 1.98 | 1 | 0.0099 |
+
+The middle gradient is $\bar c_t c_{t-1}$ in both trials. Only the sigmoid slope changes between that gradient and the preactivation gradient. This isolates how [activation saturation](../vocabulary/README.md#activation-saturation) affects the signal for learning at this step. The [recurrent state](../vocabulary/README.md#recurrent-state) can still change substantially through a new write, as in the [follow-up example](../conversations/2026-12-30.md#turn-03).
+
+</details>
+
 ### 6.4 Differentiate the nonlinearities
 
 Let $\delta_t^k=\nabla_{a_t^k}L$. A sigmoid contributes $s(1-s)$ and a tanh contributes $1-\tanh^2(a)$. Substituting the upstream terms gives

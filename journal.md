@@ -1,6 +1,12 @@
 # Lab log
 
-**Next question** — [Q5 follow-up](conversations/2026-12-29.md#turn-13). Start two cells at $0.5$ and $-0.5$. If both have identical gates and writes and the forget product is $0.99$, how far apart will their final values be? The first open workbook exercise remains `examples` in [workbook.py](workbook.py).
+**Next question** — [Retention and new writes](conversations/2026-12-30.md#turn-03). Could a coupled gate with $f_t=0.99$ and $c_{t-1}=0.5$ admit a write large enough to make the next cell negative? The first open workbook exercise remains `examples` in [workbook.py](workbook.py).
+
+## 30 December 2026
+
+- **[Q5 follow-up](conversations/2026-12-30.md#turn-01).** The learner predicted a zero difference. The tutor showed how subtracting identical writes leaves a gap of $0.99$ from the different initial states.
+- **[Section 6.3 practice](conversations/2026-12-30.md#turn-03).** The learner calculated the direct gradient $1.98$ and preactivation gradient $0.0099$ correctly. They recognized stronger retention and associated it with retaining weights and competition for new writes. The tutor distinguished sequence state from shared parameters and showed that an independent input gate can still reverse the cell's sign.
+- **[Tutor verification](labs/lstm-derivation.md#forget-practice).** With a fixed upstream gradient of $2$, PyTorch reproduced both numbers. The example isolates one step and says nothing about accuracy on unseen data. The learner's comparison with coupled gates is open.
 
 ## 29 December 2026
 
@@ -37,6 +43,7 @@ The notebook and numerical baselines are tutor-provided demonstrations. The work
 - [x] Calculate the two independent gradient contributions, 4 and 6.
 - [x] Identify the direct LSTM cell derivative when gate values are fixed.
 - [x] Explain the trade-off between retaining and writing with coupled LSTM gates.
+- [x] Compute the direct cell and forget preactivation gradients for one timestep.
 - [ ] Trace both recurrent gradient paths independently across two steps.
 - [ ] Explain why the tied scalar receives their sum without looking at the notes.
 - [ ] Derive the bigram limit without running code. Pass Lab 1.

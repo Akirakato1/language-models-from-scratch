@@ -54,6 +54,12 @@
         "example": "A convolution applies the same small detector across an image, favoring patterns that recur at different locations."
       },
       {
+        "id": "model-generalization",
+        "term": "Generalization",
+        "definition": "How well a trained model performs on examples it did not see during training.",
+        "example": "To test whether an LSTM has learned subject–verb agreement, evaluate it on unseen sentences with intervening nouns. A high forget gate value on one training sentence cannot establish that ability."
+      },
+      {
         "id": "overfitting",
         "term": "Overfitting",
         "definition": "Fitting details specific to training data in a way that harms performance on new examples.",
@@ -153,6 +159,12 @@
     "lesson": "labs/lstm-derivation.md#memory-gates",
     "terms": [
       {
+        "id": "recurrent-state",
+        "term": "Recurrent state",
+        "definition": "The values a recurrent network carries from one timestep to the next for a particular sequence. In a standard LSTM these are the cell state and the hidden state.",
+        "example": "While reading “the key to the cabinets”, an LSTM can update its state after every word even when all its learned weights are fixed."
+      },
+      {
         "id": "cell-state",
         "term": "Cell state",
         "definition": "The internal LSTM memory carried from one timestep to the next. It adds new content to the retained part of the old memory.",
@@ -242,6 +254,18 @@
         "term": "Backpropagation through time (BPTT)",
         "definition": "Applying the chain rule backward through an unrolled recurrent network and summing contributions to each shared parameter.",
         "example": "In a two-step RNN, a loss on step two can contribute to the shared weight through its use at step two and through the state produced at step one."
+      },
+      {
+        "id": "upstream-gradient",
+        "term": "Upstream gradient",
+        "definition": "The loss derivative arriving at the output of an operation during backpropagation. It includes contributions from all later uses of that output.",
+        "example": "If the loss derivative arriving at the cell is 2 and the forget gate is 0.5, the direct path sends 2 × 0.5 = 1 back to the previous cell."
+      },
+      {
+        "id": "local-derivative",
+        "term": "Local derivative",
+        "definition": "The derivative of one operation's output with respect to one input, holding the other inputs to that operation fixed.",
+        "example": "For the product f × c, the local derivative with respect to f is c. If c is 0.5, an upstream gradient of 2 sends a gradient of 1 to f."
       },
       {
         "id": "direct-memory-path",
