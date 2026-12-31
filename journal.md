@@ -1,11 +1,12 @@
 # Lab log
 
-**Next question** — [GRU derivative](conversations/2026-12-31.md#turn-04). If the old state equals the candidate, why does the update gate's indirect contribution vanish even when the gate changes? The first open workbook exercise remains `examples` in [workbook.py](workbook.py).
+**Next exercise** — Implement `gru_step` in the [recurrent workbook](labs/recurrent_workbook.py) and run `python labs/check_recurrent.py gru`. Then rebuild `lstm_step`. The separate language-model workbook still starts with `examples` in [workbook.py](workbook.py).
 
 ## 31 December 2026
 
 - **[Learner derivation](conversations/2026-12-31.md#turn-04).** Correctly found the original and modified direct derivatives, $0.9$ and $0$, and both sigmoid gate derivatives. The learner initially extended the zero direct derivative to all memory. Two product-rule factors were missing in the full derivative.
 - **[Tutor verification](research/README.md#gru-gradients).** Separated the four paths and checked their sum against autograd and a finite difference in one scalar cell. The learner's independent implementation and multi-step gradient trace remain open.
+- **[Gate intuition](conversations/2026-12-31.md#turn-05).** The learner explained why mixing two identical values cannot change the result. The tutor clarified the symbols for the gate and candidate, then turned the observation into a [workbook check](research/README.md#recurrent-workbook). Both learner implementations remain open.
 
 ## 30 December 2026
 
@@ -54,6 +55,9 @@ The notebook and numerical baselines are tutor-provided demonstrations. The work
 - [x] Identify the direct LSTM cell derivative when gate values are fixed.
 - [x] Explain the trade-off between retaining and writing with coupled LSTM gates.
 - [x] Compute the direct cell and forget preactivation gradients for one timestep.
+- [x] Explain when changing the GRU update gate leaves the output unchanged.
+- [ ] Implement a GRU step and check its states and gradients against PyTorch.
+- [ ] Implement an LSTM step and check both states and gradients against PyTorch.
 - [ ] Trace both recurrent gradient paths independently across two steps.
 - [ ] Explain why the tied scalar receives their sum without looking at the notes.
 - [ ] Derive the bigram limit without running code. Pass Lab 1.

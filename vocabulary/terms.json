@@ -256,6 +256,12 @@
     "lesson": "conversations/2026-12-30.md#turn-05",
     "terms": [
       {
+        "id": "packed-projection",
+        "term": "Packed projection",
+        "definition": "A single matrix multiplication that computes several linear transformations by stacking their weight matrices along the output dimension.",
+        "example": "A GRU multiplies an input of shape [B, D] by a transposed weight of shape [D, 3H]. Split the result along its last dimension to get three [B, H] blocks for reset, update and candidate."
+      },
+      {
         "id": "gru-reset-gate",
         "term": "Reset gate (GRU)",
         "definition": "In the notebook's GRU, this gate scales the transformed previous state inside the candidate calculation.",

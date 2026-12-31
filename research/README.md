@@ -2,6 +2,21 @@
 
 [Progress](../journal.md) · [Discussion](../conversations/README.md) · [Reference experiments](../reference-runs.md)
 
+<a id="recurrent-workbook"></a>
+
+## 2026-12-31 · Recurrent workbook checks
+
+Start with [the learner functions](../labs/recurrent_workbook.py). Use the commands from the repository root after filling in the respective function.
+
+```sh
+python labs/check_recurrent.py gru
+python labs/check_recurrent.py lstm
+```
+
+The [first check](../labs/check_recurrent.py) uses a hidden state and candidate of $0.5$ and update gates of $0.1$, $0.5$ and $0.9$ in three coordinates. With zero recurrent weights, the gate and candidate do not depend on the old state. The output stays at $0.5$ and the update bias gradient is zero. The gradient of the summed output with respect to the old state still equals the three update gate values.
+
+The remaining tests use seed 31, CPU float64 and one, three and four timesteps. They compare every state and the gradients of a randomly weighted sum of the last states with respect to inputs, starting states, weights and biases. Gate order follows [GRUCell](https://docs.pytorch.org/docs/2.9/generated/torch.nn.GRUCell.html) and [LSTMCell](https://docs.pytorch.org/docs/2.9/generated/torch.nn.LSTMCell.html). The matching [notebook functions](../labs/recurrent-memory.ipynb) passed in PyTorch 2.4.1 when adapted to return just the new states. The first check detected the [extra reset](../conversations/2026-12-30.md#turn-06). These are tutor checks on short examples. Independent learner work and long-sequence testing remain open.
+
 <a id="gru-gradients"></a>
 
 ## 2026-12-31 · Four paths through a GRU

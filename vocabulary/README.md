@@ -54,6 +54,7 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Optimizer step](#optimizer-step)
 - [Output gate](#output-gate)
 - [Overfitting](#overfitting)
+- [Packed projection](#packed-projection)
 - [Parameter](#parameter)
 - [Parameter sharing (weight tying)](#parameter-sharing)
 - [Peephole connection](#peephole)
@@ -395,6 +396,14 @@ An LSTM variant that sets one gate to the complement of the other. In this exerc
 ## GRU reset and update gates
 
 [Review the lesson](../conversations/2026-12-30.md#turn-05)
+
+<a id="packed-projection"></a>
+
+### Packed projection
+
+A single matrix multiplication that computes several linear transformations by stacking their weight matrices along the output dimension.
+
+**Example** — A GRU multiplies an input of shape [B, D] by a transposed weight of shape [D, 3H]. Split the result along its last dimension to get three [B, H] blocks for reset, update and candidate.
 
 <a id="gru-reset-gate"></a>
 
