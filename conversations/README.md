@@ -13,10 +13,16 @@ The dated records preserve the learner's questions, partial derivations, correct
 
 [Gate exercises](2026-12-29.md#turn-08) · [Memory and gate vocabulary](../vocabulary/README.md#lstm-gates) · [Gradient vocabulary](../vocabulary/README.md#recurrent-gradients)
 
+### GRU
+
+1. [Direct and indirect paths](2026-12-31.md#turn-01) · [Original exercise](2026-12-30.md#turn-06)
+2. [Why hold a computed gate fixed?](2026-12-31.md#turn-02) · [Full derivative](2026-12-31.md#turn-04)
+
 ## Conversations by date
 
 | Date | Topics |
 |---|---|
+| [31 December 2026](2026-12-31.md) | [Gradient paths](2026-12-31.md#turn-01) · [Holding gates fixed](2026-12-31.md#turn-02) · [GRU derivative and corrections](2026-12-31.md#turn-04) |
 | [30 December 2026](2026-12-30.md) | [Identical writes](2026-12-30.md#turn-01) · [Gradients through the forget gate](2026-12-30.md#turn-02) · [Retention and new writes](2026-12-30.md#turn-03) · [Coupled gate bound](2026-12-30.md#turn-04) · [GRU reset and update gates](2026-12-30.md#turn-05) · [Tracing a zero reset](2026-12-30.md#turn-06) · [RNN equivalence and learning](2026-12-30.md#turn-07) |
 | [29 December 2026](2026-12-29.md) | [Parameter count](2026-12-29.md#turn-01) · [Time and sharing](2026-12-29.md#turn-02) · [Gradient accumulation](2026-12-29.md#turn-04) · [Forget gate](2026-12-29.md#turn-05) · [Full derivation](../labs/lstm-derivation.md) · [Visibility](2026-12-29.md#turn-08) · [Saturation](2026-12-29.md#turn-09) · [Coupled gates](2026-12-29.md#turn-10) · [Closed output](2026-12-29.md#turn-11) · [Recall](2026-12-29.md#turn-13) |
 | [28 December 2026](2026-12-28.md) | [Shared gradients](2026-12-28.md#turn-02) · [Inductive bias](2026-12-28.md#turn-10) · [Permutation experiment](2026-12-28.md#turn-12) · [N-grams](2026-12-28.md#turn-13) · [Recurrent memory](2026-12-28.md#turn-14) · [LSTM questions](2026-12-28.md#turn-19) |

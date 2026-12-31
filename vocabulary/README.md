@@ -11,15 +11,18 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [LSTM memory and gates](#lstm-gates)
 - [GRU reset and update gates](#gru-gates)
 - [Recurrent models, representation and training](#rnn-equivalence)
+- [Differentiating a GRU](#differentiating-gru)
 - [Gradients through time](#recurrent-gradients)
 
 ## Alphabetical index
 
 - [Activation saturation](#activation-saturation)
 - [Additive attention (Bahdanau attention)](#additive-attention)
+- [Automatic differentiation](#automatic-differentiation)
 - [Backpropagation through time (BPTT)](#bptt)
 - [Candidate state](#candidate)
 - [Cell state](#cell-state)
+- [Chain rule](#chain-rule)
 - [Convex combination](#convex-combination)
 - [Coupled input and forget gate (CIFG)](#cifg)
 - [Direct memory path](#direct-memory-path)
@@ -35,6 +38,7 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Gradient accumulation](#gradient-accumulation)
 - [Greedy decoding](#greedy-decoding)
 - [Hidden state](#hidden-state)
+- [Indirect gradient path](#indirect-gradient-path)
 - [Inductive bias](#inductive-bias)
 - [Input gate](#input-gate)
 - [Invariance](#invariance)
@@ -54,6 +58,7 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Parameter sharing (weight tying)](#parameter-sharing)
 - [Peephole connection](#peephole)
 - [Preactivation](#preactivation)
+- [Product rule](#product-rule)
 - [Recurrent neural network (RNN)](#rnn)
 - [Recurrent state](#recurrent-state)
 - [Regularization](#regularization)
@@ -469,6 +474,44 @@ A method of drawing initial weights from a symmetric uniform distribution whose 
 
 **Example** — For a 24 × 24 matrix with unit gain, the endpoints are ±√(6 / 48), approximately ±0.354.
 
+<a id="differentiating-gru"></a>
+
+## Differentiating a GRU
+
+[Review the lesson](../conversations/2026-12-31.md#turn-01)
+
+<a id="automatic-differentiation"></a>
+
+### Automatic differentiation
+
+Computing derivatives by applying the chain rule to the operations a program executes.
+
+**Example** — PyTorch autograd traces the operations in a GRU cell to compute the derivative of its new state with respect to the old state.
+
+<a id="chain-rule"></a>
+
+### Chain rule
+
+Multiply local derivatives along each path from an input to an output, then add the contributions of the paths.
+
+**Example** — In a scalar GRU, the update gate changes with the old state at rate z′. The output changes with the gate at rate h − n, so this path contributes (h − n)z′.
+
+<a id="product-rule"></a>
+
+### Product rule
+
+Differentiate one factor at a time, multiplying by the other unchanged factor, and add the two terms.
+
+**Example** — For the candidate's reset product r × u, the derivative is r′ × u + r × u′. A changing reset gate has no first-order effect through that product when u is zero.
+
+<a id="indirect-gradient-path"></a>
+
+### Indirect gradient path
+
+A route through an intermediate quantity that also depends on the input being differentiated.
+
+**Example** — A change in the previous GRU state can change the reset gate, which changes the candidate and then the output.
+
 <a id="recurrent-gradients"></a>
 
 ## Gradients through time
@@ -503,7 +546,7 @@ The derivative of one operation's output with respect to one input, holding the 
 
 ### Direct memory path
 
-The chain of cell-to-cell connections through the LSTM's retention terms. Its derivative is the product of the forget values along that route.
+The route that carries old state through the retention terms while holding gates and candidates fixed. Its one-step derivative is the forget gate in an LSTM and the update gate in the notebook's GRU.
 
 **Example** — Two successive forget values of 0.8 and 0.5 transmit a factor of 0.4 along this path. Feedback through the hidden state can add other contributions.
 

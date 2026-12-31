@@ -1,6 +1,11 @@
 # Lab log
 
-**Reading position** — [The learner's equal-budget hypothesis](conversations/2026-12-30.md#turn-07). [GRU exercise 2](conversations/2026-12-30.md#turn-06) is paused. When we resume, compare the previous-state derivatives with the gates held fixed. The first open workbook exercise remains `examples` in [workbook.py](workbook.py).
+**Next question** — [GRU derivative](conversations/2026-12-31.md#turn-04). If the old state equals the candidate, why does the update gate's indirect contribution vanish even when the gate changes? The first open workbook exercise remains `examples` in [workbook.py](workbook.py).
+
+## 31 December 2026
+
+- **[Learner derivation](conversations/2026-12-31.md#turn-04).** Correctly found the original and modified direct derivatives, $0.9$ and $0$, and both sigmoid gate derivatives. The learner initially extended the zero direct derivative to all memory. Two product-rule factors were missing in the full derivative.
+- **[Tutor verification](research/README.md#gru-gradients).** Separated the four paths and checked their sum against autograd and a finite difference in one scalar cell. The learner's independent implementation and multi-step gradient trace remain open.
 
 ## 30 December 2026
 

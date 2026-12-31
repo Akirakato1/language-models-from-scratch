@@ -2,6 +2,23 @@
 
 [Progress](../journal.md) · [Discussion](../conversations/README.md) · [Reference experiments](../reference-runs.md)
 
+<a id="gru-gradients"></a>
+
+## 2026-12-31 · Four paths through a GRU
+
+Run `python labs/gru_gradients.py` from the project root. The [check](../labs/gru_gradients.py) uses the [PyTorch GRUCell convention](https://docs.pytorch.org/docs/2.9/generated/torch.nn.GRUCell.html) in our [notebook](../labs/recurrent-memory.ipynb). It tests the [corrected scalar derivative](../conversations/2026-12-31.md#turn-04) on a separate example in which all paths are active.
+
+Take $h=0.8$, $W_{hr}=2$, $W_{hz}=1$, $W_{hn}=0.5$ and $b_{hn}=0.2$. The input is zero. Biases set $r=z=n=0.5$, so $u=W_{hn}h+b_{hn}=0.6$, $r'=0.5$ and $z'=0.25$. PyTorch 2.4.1, float64 on CPU. All weights and biases are explicitly assigned, so no random seed, data or training is needed.
+
+| Path | Contribution | Value |
+|---|---|---:|
+| Direct carry | $z$ | 0.50000 |
+| Through the update gate | $(h-n)z'$ | 0.07500 |
+| Through the candidate's recurrent projection | $(1-z)(1-n^2)rW_{hn}$ | 0.09375 |
+| Through the reset gate | $(1-z)(1-n^2)u r'$ | 0.11250 |
+
+The sum, PyTorch autograd and a central finite difference with step $10^{-6}$ gave **0.78125000** to eight decimal places. This checks one scalar transition. It leaves long-sequence behavior and matrix ordering in vector cells untested.
+
 ## 2026-12-30 · What can the modified GRU learn at the same parameter budget?
 
 The [derivation and experiment](zero-reset.md) show how to encode a tanh RNN exactly, compare the state and weight gradients, and test first-symbol recall and sequence copying with 941 trainable parameters per model.

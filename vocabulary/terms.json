@@ -319,6 +319,37 @@
     ]
   },
   {
+    "id": "differentiating-gru",
+    "title": "Differentiating a GRU",
+    "lesson": "conversations/2026-12-31.md#turn-01",
+    "terms": [
+      {
+        "id": "automatic-differentiation",
+        "term": "Automatic differentiation",
+        "definition": "Computing derivatives by applying the chain rule to the operations a program executes.",
+        "example": "PyTorch autograd traces the operations in a GRU cell to compute the derivative of its new state with respect to the old state."
+      },
+      {
+        "id": "chain-rule",
+        "term": "Chain rule",
+        "definition": "Multiply local derivatives along each path from an input to an output, then add the contributions of the paths.",
+        "example": "In a scalar GRU, the update gate changes with the old state at rate z′. The output changes with the gate at rate h − n, so this path contributes (h − n)z′."
+      },
+      {
+        "id": "product-rule",
+        "term": "Product rule",
+        "definition": "Differentiate one factor at a time, multiplying by the other unchanged factor, and add the two terms.",
+        "example": "For the candidate's reset product r × u, the derivative is r′ × u + r × u′. A changing reset gate has no first-order effect through that product when u is zero."
+      },
+      {
+        "id": "indirect-gradient-path",
+        "term": "Indirect gradient path",
+        "definition": "A route through an intermediate quantity that also depends on the input being differentiated.",
+        "example": "A change in the previous GRU state can change the reset gate, which changes the candidate and then the output."
+      }
+    ]
+  },
+  {
     "id": "recurrent-gradients",
     "title": "Gradients through time",
     "lesson": "labs/lstm-derivation.md#cell-gradient",
@@ -344,7 +375,7 @@
       {
         "id": "direct-memory-path",
         "term": "Direct memory path",
-        "definition": "The chain of cell-to-cell connections through the LSTM's retention terms. Its derivative is the product of the forget values along that route.",
+        "definition": "The route that carries old state through the retention terms while holding gates and candidates fixed. Its one-step derivative is the forget gate in an LSTM and the update gate in the notebook's GRU.",
         "example": "Two successive forget values of 0.8 and 0.5 transmit a factor of 0.4 along this path. Feedback through the hidden state can add other contributions."
       },
       {
