@@ -2,6 +2,23 @@
 
 [Progress](../journal.md) · [Discussion](../conversations/README.md) · [Reference experiments](../reference-runs.md)
 
+<a id="lstm-batching"></a>
+
+## 2027-01-02 · What changes when we trade batch size for sequence length?
+
+Run `python labs/lstm_batching.py` from the project root. The [timing script](../labs/lstm_batching.py) uses the [workbook LSTM](../labs/recurrent_workbook.py) in inference mode, synthetic embeddings of width 300 and a randomly initialized hidden width of 512. Seed 31, PyTorch 2.4.1, CPU float32, one thread. After one warm-up per shape, each shape ran eight times in rotating order. The measured interval includes zero-state initialization and the Python loop. It excludes input creation, model loading and any queueing.
+
+| Independent rows | Steps per row | Total positions | Median batch time | Positions per second |
+|---:|---:|---:|---:|---:|
+| 1 | 100 | 100 | 24.90 ms | 4,016 |
+| 8 | 100 | 800 | 112.46 ms | 7,114 |
+| 32 | 100 | 3,200 | 278.64 ms | 11,484 |
+| 8 | 400 | 3,200 | 434.42 ms | 7,366 |
+
+The two 3,200-position runs reuse the same synthetic values. Regrouping them changes where memory resets. This compares execution time for different workloads. To test output consistency, we separately encoded the same 100-position sequence alone and as row zero of the 32-row batch. The maximum absolute differences were $1.73\times10^{-7}$ for the final hidden state and $2.68\times10^{-7}$ for the final cell. Both passed the numerical comparison.
+
+The [study question](../conversations/2027-01-02.md#turn-07) also concerns quality. This untrained model has no prediction target. Testing accuracy would require a trained model and a task where additional context might matter. These times depend on the hardware and implementation and cannot establish an optimal batch size.
+
 <a id="lstm-workbook"></a>
 
 ## 2027-01-02 · Does the hidden state expose the current write?

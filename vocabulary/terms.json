@@ -251,6 +251,37 @@
     ]
   },
   {
+    "id": "inference-batching",
+    "title": "Batching and inference performance",
+    "lesson": "conversations/2027-01-02.md#turn-07",
+    "terms": [
+      {
+        "id": "batch-size",
+        "term": "Batch size",
+        "definition": "The number of examples processed together. Each independent LSTM sequence has its own row of hidden and cell states.",
+        "example": "A batch of 32 sentences gives 32 separate states at each timestep."
+      },
+      {
+        "id": "sequence-length",
+        "term": "Sequence length",
+        "definition": "The number of positions processed along the time axis of a sequence.",
+        "example": "With an input shaped [8, 400, 300], each of eight rows has 400 positions with 300 features each."
+      },
+      {
+        "id": "latency",
+        "term": "Latency",
+        "definition": "The time that elapses from the start of a request or operation until its result is available.",
+        "example": "If a request waits 5 ms for a batch and takes 25 ms to process, those two stages contribute 30 ms of latency."
+      },
+      {
+        "id": "throughput",
+        "term": "Throughput",
+        "definition": "The amount of work completed per unit of time, such as requests or token positions per second.",
+        "example": "Processing 3,200 token positions in 0.4 seconds gives a throughput of 8,000 positions per second."
+      }
+    ]
+  },
+  {
     "id": "tensor-operations",
     "title": "Tensor operations in recurrent cells",
     "lesson": "conversations/2027-01-02.md#turn-01",

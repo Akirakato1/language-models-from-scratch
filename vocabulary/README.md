@@ -9,6 +9,7 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Language modeling and sequence order](#language)
 - [Recurrent models and sequence generation](#recurrent-models)
 - [LSTM memory and gates](#lstm-gates)
+- [Batching and inference performance](#inference-batching)
 - [Tensor operations in recurrent cells](#tensor-operations)
 - [GRU reset and update gates](#gru-gates)
 - [Recurrent models, representation and training](#rnn-equivalence)
@@ -21,6 +22,7 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Additive attention (Bahdanau attention)](#additive-attention)
 - [Automatic differentiation](#automatic-differentiation)
 - [Backpropagation through time (BPTT)](#bptt)
+- [Batch size](#batch-size)
 - [Broadcasting](#broadcasting)
 - [Candidate state](#candidate)
 - [Cell state](#cell-state)
@@ -47,6 +49,7 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Input gate](#input-gate)
 - [Invariance](#invariance)
 - [Jacobian matrix](#jacobian)
+- [Latency](#latency)
 - [Local derivative](#local-derivative)
 - [Logistic sigmoid](#sigmoid)
 - [Logits](#logits)
@@ -70,7 +73,9 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Regularization](#regularization)
 - [Reparameterization](#reparameterization)
 - [Reset gate (GRU)](#gru-reset-gate)
+- [Sequence length](#sequence-length)
 - [Teacher forcing](#teacher-forcing)
+- [Throughput](#throughput)
 - [Tokenization](#tokenization)
 - [Update gate (GRU)](#gru-update-gate)
 - [Upstream gradient](#upstream-gradient)
@@ -395,6 +400,44 @@ A weighted sum with nonnegative weights that add to one. For two scalar inputs t
 An LSTM variant that sets one gate to the complement of the other. In this exercise the input gate is 1 − f, so writing more requires retaining less in the same coordinate.
 
 **Example** — With old memory 0.5 and candidate 0.5 every mixture gives 0.5. Independent gates can keep 0.5 and add 0.5 to reach 1.
+
+<a id="inference-batching"></a>
+
+## Batching and inference performance
+
+[Review the lesson](../conversations/2027-01-02.md#turn-07)
+
+<a id="batch-size"></a>
+
+### Batch size
+
+The number of examples processed together. Each independent LSTM sequence has its own row of hidden and cell states.
+
+**Example** — A batch of 32 sentences gives 32 separate states at each timestep.
+
+<a id="sequence-length"></a>
+
+### Sequence length
+
+The number of positions processed along the time axis of a sequence.
+
+**Example** — With an input shaped [8, 400, 300], each of eight rows has 400 positions with 300 features each.
+
+<a id="latency"></a>
+
+### Latency
+
+The time that elapses from the start of a request or operation until its result is available.
+
+**Example** — If a request waits 5 ms for a batch and takes 25 ms to process, those two stages contribute 30 ms of latency.
+
+<a id="throughput"></a>
+
+### Throughput
+
+The amount of work completed per unit of time, such as requests or token positions per second.
+
+**Example** — Processing 3,200 token positions in 0.4 seconds gives a throughput of 8,000 positions per second.
 
 <a id="tensor-operations"></a>
 
