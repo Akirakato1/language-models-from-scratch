@@ -2,6 +2,14 @@
 
 [Progress](../journal.md) · [Discussion](../conversations/README.md) · [Reference experiments](../reference-runs.md)
 
+<a id="lstm-encoder"></a>
+
+## 2027-01-02 · Which state belongs at position zero?
+
+Run `python labs/check_recurrent.py lstm` from the project root. The [encoder checks](../labs/check_recurrent.py) compare the [workbook loop](../labs/recurrent_workbook.py) with a single forward layer of [PyTorch LSTM](https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html) using identical parameters and random initial states. Seed 31 at the start of the suite, PyTorch 2.4.1, CPU float64. With batch size 2, input width 3, hidden width 4 and lengths 1 and 5, all outputs, both final states and input gradients under the same random output gradient matched. Length 1 isolates the [initial-state question](../conversations/2027-01-02.md#turn-08).
+
+For the class example, repeat the [batching setup](../labs/lstm_batching.py) through input creation with seed 31, CPU float32, one thread and inference mode. Use `lstm_encode` with zero initial states and the same cell parameters. The output was `[32, 100, 512]` and each final state was `[32, 512]`. The first position matched a single `LSTMCell` call on `x[:, 0, :]`. The last matched the returned hidden state exactly. These checks assume nonempty sequences of equal length without padding and do not measure model quality.
+
 <a id="lstm-batching"></a>
 
 ## 2027-01-02 · What changes when we trade batch size for sequence length?

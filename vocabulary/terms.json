@@ -305,7 +305,13 @@
         "example": "Joining two [2, 4] projections along the last dimension produces [2, 8]. Adding them instead produces [2, 4]."
       },
       {
-        "id": "elementwise-operation",
+          "id": "tensor-stacking",
+          "term": "Tensor stacking",
+          "definition": "Joining tensors of the same shape along a new axis. Each index on that axis selects one of the original tensors.",
+          "example": "Given 100 hidden states of shape [32, 512], torch.stack(outputs, dim=1) creates a time axis and returns [32, 100, 512]. Position zero holds the first updated state."
+        },
+        {
+          "id": "elementwise-operation",
         "term": "Element-wise operation",
         "definition": "Applying an operation separately at corresponding positions in tensors.",
         "example": "In r * hn, each reset value multiplies the recurrent candidate projection at the same batch row and hidden coordinate."

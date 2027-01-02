@@ -1,4 +1,4 @@
-"""Compare one learner-written recurrent cell with PyTorch, on CPU."""
+"""Compare the workbook's recurrent cells and LSTM encoder with PyTorch on CPU."""
 
 import argparse
 import math
@@ -64,6 +64,23 @@ def check_rollout(step, kind, batch, width, hidden, length):
         torch.testing.assert_close(a, b, msg=lambda msg: f"Gradient of {name}: {msg}")
 
 
+def check_encoder(length):
+    """Compare every output, both final states and the gradient through the stack."""
+    layer = nn.LSTM(3, 4, batch_first=True).double()
+    x = torch.randn(2, length, 3, dtype=torch.float64, requires_grad=True)
+    h0, c0 = torch.randn(2, 2, 4, dtype=x.dtype)
+    params = (layer.weight_ih_l0, layer.weight_hh_l0, layer.bias_ih_l0, layer.bias_hh_l0)
+    outputs, (h, c) = workbook.lstm_encode(x, h0, c0, *params)
+    expected, (hn, cn) = layer(x, (h0.unsqueeze(0), c0.unsqueeze(0)))
+    torch.testing.assert_close(outputs, expected)
+    torch.testing.assert_close((h, c), (hn[0], cn[0]))
+    torch.testing.assert_close(outputs[:, -1, :], h)
+    probe = torch.randn_like(outputs)
+    got = torch.autograd.grad(outputs, x, grad_outputs=probe)
+    want = torch.autograd.grad(expected, x, grad_outputs=probe)
+    torch.testing.assert_close(got, want)
+
+
 def check(step, kind):
     torch.manual_seed(31)
     if kind == "gru":
@@ -76,6 +93,10 @@ def check(step, kind):
     for shape in [(2, 3, 4, 1), (1, 4, 2, 3), (3, 2, 5, 4), (2, 4, 4, 2)]:
         check_rollout(step, kind, *shape)
         print(f"PASS  {kind} states and gradients, (B, D, H, T) = {shape}")
+    if kind == "lstm":
+        for length in (1, 5):
+            check_encoder(length)
+            print(f"PASS  LSTM output sequence, final states and input gradient, T = {length}")
 
 
 def main():

@@ -1,9 +1,10 @@
 # Lab log
 
-**Next exercise** — [Encoder outputs](conversations/2027-01-02.md#turn-07). Predict the final shapes of `h` and `c` and explain how to retain every position's hidden state. The separate language-model workbook still starts with `examples` in [workbook.py](workbook.py).
+**Next exercise** — [Continuing an LSTM](conversations/2027-01-02.md#turn-08). Decide whether saving $h_{60}$ alone lets the encoder resume at token 61 and explain why using the step equations. The separate language-model workbook still starts with `examples` in [workbook.py](workbook.py).
 
 ## 2 January 2027
 
+- **[Encoder outputs](conversations/2027-01-02.md#turn-08).** The learner correctly predicted both final shapes and explained the parallel batch rows. They proposed stacking states and removing the initial zeros. The tutor supplied the empty list, the placement of `append` and the time axis. The [guided encoder](research/README.md#lstm-encoder) matched PyTorch on every output, both final states and input gradients in the short tests.
 - **[Encoder input](conversations/2027-01-02.md#turn-07).** The learner correctly selected `X[:, t, :]` and asked about spending the same token budget on longer sequences. The tutor supplied the resulting shape, verified that the first sequence's states agreed across batch sizes and [measured CPU inference times](research/README.md#lstm-batching). The synthetic timing run did not measure prediction quality.
 
 - **[Guided GRU implementation](conversations/2027-01-02.md).** The learner correctly used the three-way split, applied reset to the recurrent candidate projection and mixed the candidate with the old hidden state. The tutor supplied the input projection and corrected the use of `x` in the recurrent projection and concatenation in the gates.

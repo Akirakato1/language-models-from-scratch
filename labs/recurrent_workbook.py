@@ -1,4 +1,4 @@
-"""Rebuild one GRU step, then one LSTM step, using PyTorch tensor operations.
+"""Rebuild GRU and LSTM steps, then use the LSTM to encode a sequence.
 
 Start with gru_step. Run python labs/check_recurrent.py gru from the project root.
 The checker supplies the parameters and compares outputs and gradients with PyTorch.
@@ -44,3 +44,13 @@ def lstm_step(x, h, c, w_ih, w_hh, b_ih, b_hh):
     new_c = f * c + i * g
     new_h = o * torch.tanh(new_c)
     return new_h, new_c
+
+
+def lstm_encode(x, h, c, w_ih, w_hh, b_ih, b_hh):
+    """Encode [B,T,D] with T >= 1. Return [B,T,H] and the final [B,H] pair."""
+    outputs = []
+    for t in range(x.size(1)):
+        x_t = x[:, t, :]
+        h, c = lstm_step(x_t, h, c, w_ih, w_hh, b_ih, b_hh)
+        outputs.append(h)  # The first output is h_1, after reading x[:, 0, :].
+    return torch.stack(outputs, dim=1), (h, c)

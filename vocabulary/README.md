@@ -75,6 +75,7 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Reset gate (GRU)](#gru-reset-gate)
 - [Sequence length](#sequence-length)
 - [Teacher forcing](#teacher-forcing)
+- [Tensor stacking](#tensor-stacking)
 - [Throughput](#throughput)
 - [Tokenization](#tokenization)
 - [Update gate (GRU)](#gru-update-gate)
@@ -468,6 +469,14 @@ Applying an operation across compatible tensor shapes by treating missing or siz
 Joining tensors along an existing dimension while retaining each input value.
 
 **Example** — Joining two [2, 4] projections along the last dimension produces [2, 8]. Adding them instead produces [2, 4].
+
+<a id="tensor-stacking"></a>
+
+### Tensor stacking
+
+Joining tensors of the same shape along a new axis. Each index on that axis selects one of the original tensors.
+
+**Example** — Given 100 hidden states of shape [32, 512], torch.stack(outputs, dim=1) creates a time axis and returns [32, 100, 512]. Position zero holds the first updated state.
 
 <a id="elementwise-operation"></a>
 
