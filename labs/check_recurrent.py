@@ -24,6 +24,22 @@ def check_equal_choices(step):
     torch.testing.assert_close(dh, h.new_tensor([[0.1, 0.5, 0.9]]))
 
 
+def check_current_write(step):
+    """An initially empty cell must expose its first write immediately."""
+    x = torch.zeros(1, 2, dtype=torch.float64)
+    h = x.new_zeros(1, 1)
+    c = x.new_zeros(1, 1)
+    # i = f = o = 0.5, g = 0.8, giving new_c = 0.4.
+    bias = x.new_tensor([0, 0, math.atanh(0.8), 0], requires_grad=True)
+    new_h, new_c = step(x, h, c, x.new_zeros(4, 2), x.new_zeros(4, 1), bias, x.new_zeros(4))
+    torch.testing.assert_close(new_c, c.new_full(c.shape, 0.4))
+    torch.testing.assert_close(new_h, 0.5 * new_c.tanh(),
+                               msg="The hidden state should expose the current write.")
+    (db,) = torch.autograd.grad(new_h.sum(), bias)
+    expected = 0.5 * (1 - math.tanh(0.4) ** 2) * 0.5 * (1 - 0.8 ** 2)
+    torch.testing.assert_close(db[2], db.new_tensor(expected))
+
+
 def check_rollout(step, kind, batch, width, hidden, length):
     is_gru = kind == "gru"
     cell = (nn.GRUCell if is_gru else nn.LSTMCell)(width, hidden).double()
@@ -53,6 +69,9 @@ def check(step, kind):
     if kind == "gru":
         check_equal_choices(step)
         print("PASS  Equal choices: gate contribution and state gradient")
+    else:
+        check_current_write(step)
+        print("PASS  Current write: hidden state and candidate gradient")
     # Equal input and hidden widths let a swapped input pass a shape check.
     for shape in [(2, 3, 4, 1), (1, 4, 2, 3), (3, 2, 5, 4), (2, 4, 4, 2)]:
         check_rollout(step, kind, *shape)

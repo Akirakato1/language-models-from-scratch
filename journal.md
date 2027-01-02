@@ -1,11 +1,12 @@
 # Lab log
 
-**Next exercise** — Begin `lstm_step` in the [recurrent workbook](labs/recurrent_workbook.py) by computing its four preactivations. The separate language-model workbook still starts with `examples` in [workbook.py](workbook.py).
+**Next exercise** — [Turn the LSTM step into an encoder](conversations/2027-01-02.md#turn-06). Given `X` with shape `[B, T, D]`, select the input at timestep `t` and carry both states to the next step. The separate language-model workbook still starts with `examples` in [workbook.py](workbook.py).
 
 ## 2 January 2027
 
 - **[Guided GRU implementation](conversations/2027-01-02.md).** The learner correctly used the three-way split, applied reset to the recurrent candidate projection and mixed the candidate with the old hidden state. The tutor supplied the input projection and corrected the use of `x` in the recurrent projection and concatenation in the gates.
-- **[Workbook verification](research/README.md#gru-workbook).** The assembled learner function passed all five GRU checks against the stated expectations and PyTorch. A separate negative test caught the swapped projection even at equal widths. The LSTM implementation is still open.
+- **[Workbook verification](research/README.md#gru-workbook).** The assembled learner function passed all five GRU checks against the stated expectations and PyTorch. A separate negative test caught the swapped projection even at equal widths.
+- **[Guided LSTM implementation](conversations/2027-01-02.md#turn-06).** The learner explained why the GRU keeps candidate projections separate, wrote the four gate activations and cell update correctly, and spotted the missing transposes. The tutor corrected the hidden readout to use the updated cell. The assembled step passed the [first-write test and four PyTorch comparisons](research/README.md#lstm-workbook).
 
 ## 31 December 2026
 
@@ -62,7 +63,7 @@ The notebook and numerical baselines are tutor-provided demonstrations. The work
 - [x] Compute the direct cell and forget preactivation gradients for one timestep.
 - [x] Explain when changing the GRU update gate leaves the output unchanged.
 - [x] Implement a GRU step with guidance and check its states and gradients against PyTorch.
-- [ ] Implement an LSTM step and check both states and gradients against PyTorch.
+- [x] Implement an LSTM step with guidance and check both states and gradients against PyTorch.
 - [ ] Trace both recurrent gradient paths independently across two steps.
 - [ ] Explain why the tied scalar receives their sum without looking at the notes.
 - [ ] Derive the bigram limit without running code. Pass Lab 1.

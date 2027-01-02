@@ -52,6 +52,7 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Logits](#logits)
 - [Long short-term memory (LSTM)](#lstm)
 - [Loss](#loss)
+- [Matrix transpose](#matrix-transpose)
 - [Memory interference](#memory-interference)
 - [N-gram](#n-gram)
 - [Non-identifiability](#non-identifiability)
@@ -400,6 +401,14 @@ An LSTM variant that sets one gate to the complement of the other. In this exerc
 ## Tensor operations in recurrent cells
 
 [Review the lesson](../conversations/2027-01-02.md#turn-01)
+
+<a id="matrix-transpose"></a>
+
+### Matrix transpose
+
+An operation that exchanges rows and columns. Entry (i, j) becomes entry (j, i).
+
+**Example** — An LSTM stores input weights as [4H, D]. With examples arranged in rows, x @ w_ih.T multiplies [B, D] by [D, 4H] and returns [B, 4H].
 
 <a id="broadcasting"></a>
 

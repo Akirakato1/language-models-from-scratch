@@ -2,6 +2,16 @@
 
 [Progress](../journal.md) · [Discussion](../conversations/README.md) · [Reference experiments](../reference-runs.md)
 
+<a id="lstm-workbook"></a>
+
+## 2027-01-02 · Does the hidden state expose the current write?
+
+Run `python labs/check_recurrent.py lstm` from the project root. The [checker](../labs/check_recurrent.py) starts with $c_{t-1}=0$, zero weights, $i=f=o=0.5$ and $g=0.8$. The candidate bias is $\operatorname{atanh}(0.8)$. The [workbook implementation](../labs/recurrent_workbook.py) returned $c_t=0.4$ and $h_t=0.5\tanh(0.4)\approx0.189974$. It also passed the check for the derivative of the hidden state with respect to that bias.
+
+Two separate checks reproduced the [initial mistakes](../conversations/2027-01-02.md#turn-06). Without transposition, the first multiplication attempted $[2,3]$ times $[16,3]$. With both transposes fixed, reading the previous cell still produced a hidden value of zero in the first-write case.
+
+The corrected implementation matched [PyTorch LSTMCell](https://docs.pytorch.org/docs/2.9/generated/torch.nn.LSTMCell.html) for both states at every step and for gradients with respect to inputs, both initial states, weights and biases. The four $(B,D,H,T)$ cases were $(2,3,4,1)$, $(1,4,2,3)$, $(3,2,5,4)$ and $(2,4,4,2)$. Seed 31, PyTorch 2.4.1, CPU float64. These short tests check numerical agreement. They do not evaluate training or long-range recall.
+
 <a id="gru-workbook"></a>
 
 ## 2027-01-02 · Checking the assembled GRU

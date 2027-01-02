@@ -256,6 +256,12 @@
     "lesson": "conversations/2027-01-02.md#turn-01",
     "terms": [
       {
+        "id": "matrix-transpose",
+        "term": "Matrix transpose",
+        "definition": "An operation that exchanges rows and columns. Entry (i, j) becomes entry (j, i).",
+        "example": "An LSTM stores input weights as [4H, D]. With examples arranged in rows, x @ w_ih.T multiplies [B, D] by [D, 4H] and returns [B, 4H]."
+      },
+      {
         "id": "broadcasting",
         "term": "Broadcasting",
         "definition": "Applying an operation across compatible tensor shapes by treating missing or size-one dimensions as repeated.",

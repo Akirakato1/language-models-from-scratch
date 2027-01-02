@@ -34,5 +34,13 @@ def lstm_step(x, h, c, w_ih, w_hh, b_ih, b_hh):
     w_ih: [4H,D]    w_hh: [4H,H]    b_ih, b_hh: [4H] each
     Gate order is input, forget, candidate, output.
     """
-    # Run python labs/check_recurrent.py lstm once the GRU passes.
-    raise NotImplementedError("Implement lstm_step in labs/recurrent_workbook.py")
+    packed = x @ w_ih.T + b_ih + h @ w_hh.T + b_hh
+    i, f, g, o = packed.chunk(4, dim=-1)
+    i = torch.sigmoid(i)
+    f = torch.sigmoid(f)
+    g = torch.tanh(g)
+    o = torch.sigmoid(o)
+
+    new_c = f * c + i * g
+    new_h = o * torch.tanh(new_c)
+    return new_h, new_c
