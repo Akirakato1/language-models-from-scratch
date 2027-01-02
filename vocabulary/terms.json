@@ -165,8 +165,39 @@
       }
     ]
   },
-  {
-    "id": "lstm-gates",
+    {
+      "id": "recurrent-attention",
+      "title": "Attention in a recurrent decoder",
+      "lesson": "conversations/2027-01-02.md#turn-11",
+      "terms": [
+        {
+          "id": "fixed-length-bottleneck",
+          "term": "Fixed-length bottleneck",
+          "definition": "A constraint that forces all source information available to the decoder through a representation whose size stays the same as the source grows.",
+          "example": "If 4 2 7 and 9 2 7 produce identical final LSTM state pairs, a decoder given only those pairs and BOS must assign the same probabilities to the first digit."
+        },
+        {
+          "id": "alignment-score",
+          "term": "Alignment score",
+          "definition": "A number that rates how relevant one source position is to the current decoding step, before normalization.",
+          "example": "When copying the third digit of 4 2 7, the decoder can give the state at position three the highest score."
+        },
+        {
+          "id": "attention-weight",
+          "term": "Attention weight",
+          "definition": "The coefficient used to scale one source state in a weighted sum. Softmax makes the weights across source positions sum to one for each decoding step.",
+          "example": "With weights (0.8, 0.1, 0.1), the decoder multiplies the first source state by 0.8 and the other two by 0.1 each."
+        },
+        {
+          "id": "attention-context-vector",
+          "term": "Context vector",
+          "definition": "The weighted sum of source states that the decoder reads at one step.",
+          "example": "If the weights for three states are (0.8, 0.1, 0.1), the context vector is 0.8 h₁ + 0.1 h₂ + 0.1 h₃."
+        }
+      ]
+    },
+    {
+      "id": "lstm-gates",
     "title": "LSTM memory and gates",
     "lesson": "labs/lstm-derivation.md#memory-gates",
     "terms": [

@@ -8,6 +8,7 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Inductive bias and generalization](#generalization)
 - [Language modeling and sequence order](#language)
 - [Recurrent models and sequence generation](#recurrent-models)
+- [Attention in a recurrent decoder](#recurrent-attention)
 - [LSTM memory and gates](#lstm-gates)
 - [Batching and inference performance](#inference-batching)
 - [Tensor operations in recurrent cells](#tensor-operations)
@@ -20,6 +21,8 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 
 - [Activation saturation](#activation-saturation)
 - [Additive attention (Bahdanau attention)](#additive-attention)
+- [Alignment score](#alignment-score)
+- [Attention weight](#attention-weight)
 - [Automatic differentiation](#automatic-differentiation)
 - [Backpropagation through time (BPTT)](#bptt)
 - [Batch size](#batch-size)
@@ -29,6 +32,7 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Cell state](#cell-state)
 - [Chain rule](#chain-rule)
 - [Concatenation](#concatenation)
+- [Context vector](#attention-context-vector)
 - [Convex combination](#convex-combination)
 - [Coupled input and forget gate (CIFG)](#cifg)
 - [Direct memory path](#direct-memory-path)
@@ -38,6 +42,7 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Equivariance](#equivariance)
 - [Exploding gradient](#exploding-gradient)
 - [Expressive power](#expressive-power)
+- [Fixed-length bottleneck](#fixed-length-bottleneck)
 - [Forget gate](#forget-gate)
 - [Gated recurrent unit (GRU)](#gru)
 - [Generalization](#model-generalization)
@@ -292,6 +297,44 @@ A special symbol that marks the start of a sequence. Its embedding can supply th
 A mechanism that adds learned projections of a query and each source state, applies a nonlinearity and scores the result. Normalized scores weight the source states.
 
 **Example** — For three source states, attention weights of 0.1, 0.8 and 0.1 give the second state the largest weight in the current context vector.
+
+<a id="recurrent-attention"></a>
+
+## Attention in a recurrent decoder
+
+[Review the lesson](../conversations/2027-01-02.md#turn-11)
+
+<a id="fixed-length-bottleneck"></a>
+
+### Fixed-length bottleneck
+
+A constraint that forces all source information available to the decoder through a representation whose size stays the same as the source grows.
+
+**Example** — If 4 2 7 and 9 2 7 produce identical final LSTM state pairs, a decoder given only those pairs and BOS must assign the same probabilities to the first digit.
+
+<a id="alignment-score"></a>
+
+### Alignment score
+
+A number that rates how relevant one source position is to the current decoding step, before normalization.
+
+**Example** — When copying the third digit of 4 2 7, the decoder can give the state at position three the highest score.
+
+<a id="attention-weight"></a>
+
+### Attention weight
+
+The coefficient used to scale one source state in a weighted sum. Softmax makes the weights across source positions sum to one for each decoding step.
+
+**Example** — With weights (0.8, 0.1, 0.1), the decoder multiplies the first source state by 0.8 and the other two by 0.1 each.
+
+<a id="attention-context-vector"></a>
+
+### Context vector
+
+The weighted sum of source states that the decoder reads at one step.
+
+**Example** — If the weights for three states are (0.8, 0.1, 0.1), the context vector is 0.8 h₁ + 0.1 h₂ + 0.1 h₃.
 
 <a id="lstm-gates"></a>
 
