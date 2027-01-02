@@ -9,6 +9,7 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Language modeling and sequence order](#language)
 - [Recurrent models and sequence generation](#recurrent-models)
 - [LSTM memory and gates](#lstm-gates)
+- [Tensor operations in recurrent cells](#tensor-operations)
 - [GRU reset and update gates](#gru-gates)
 - [Recurrent models, representation and training](#rnn-equivalence)
 - [Differentiating a GRU](#differentiating-gru)
@@ -20,12 +21,15 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Additive attention (Bahdanau attention)](#additive-attention)
 - [Automatic differentiation](#automatic-differentiation)
 - [Backpropagation through time (BPTT)](#bptt)
+- [Broadcasting](#broadcasting)
 - [Candidate state](#candidate)
 - [Cell state](#cell-state)
 - [Chain rule](#chain-rule)
+- [Concatenation](#concatenation)
 - [Convex combination](#convex-combination)
 - [Coupled input and forget gate (CIFG)](#cifg)
 - [Direct memory path](#direct-memory-path)
+- [Element-wise operation](#elementwise-operation)
 - [Embedding](#embedding)
 - [Encoder–decoder](#encoder-decoder)
 - [Equivariance](#equivariance)
@@ -390,6 +394,36 @@ A weighted sum with nonnegative weights that add to one. For two scalar inputs t
 An LSTM variant that sets one gate to the complement of the other. In this exercise the input gate is 1 − f, so writing more requires retaining less in the same coordinate.
 
 **Example** — With old memory 0.5 and candidate 0.5 every mixture gives 0.5. Independent gates can keep 0.5 and add 0.5 to reach 1.
+
+<a id="tensor-operations"></a>
+
+## Tensor operations in recurrent cells
+
+[Review the lesson](../conversations/2027-01-02.md#turn-01)
+
+<a id="broadcasting"></a>
+
+### Broadcasting
+
+Applying an operation across compatible tensor shapes by treating missing or size-one dimensions as repeated.
+
+**Example** — Adding a bias of shape [12] to a projection of shape [2, 12] applies the same bias to both rows.
+
+<a id="concatenation"></a>
+
+### Concatenation
+
+Joining tensors along an existing dimension while retaining each input value.
+
+**Example** — Joining two [2, 4] projections along the last dimension produces [2, 8]. Adding them instead produces [2, 4].
+
+<a id="elementwise-operation"></a>
+
+### Element-wise operation
+
+Applying an operation separately at corresponding positions in tensors.
+
+**Example** — In r * hn, each reset value multiplies the recurrent candidate projection at the same batch row and hidden coordinate.
 
 <a id="gru-gates"></a>
 

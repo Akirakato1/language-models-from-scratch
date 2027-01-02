@@ -1,6 +1,11 @@
 # Lab log
 
-**Next exercise** — Implement `gru_step` in the [recurrent workbook](labs/recurrent_workbook.py) and run `python labs/check_recurrent.py gru`. Then rebuild `lstm_step`. The separate language-model workbook still starts with `examples` in [workbook.py](workbook.py).
+**Next exercise** — Begin `lstm_step` in the [recurrent workbook](labs/recurrent_workbook.py) by computing its four preactivations. The separate language-model workbook still starts with `examples` in [workbook.py](workbook.py).
+
+## 2 January 2027
+
+- **[Guided GRU implementation](conversations/2027-01-02.md).** The learner correctly used the three-way split, applied reset to the recurrent candidate projection and mixed the candidate with the old hidden state. The tutor supplied the input projection and corrected the use of `x` in the recurrent projection and concatenation in the gates.
+- **[Workbook verification](research/README.md#gru-workbook).** The assembled learner function passed all five GRU checks against the stated expectations and PyTorch. A separate negative test caught the swapped projection even at equal widths. The LSTM implementation is still open.
 
 ## 31 December 2026
 
@@ -56,7 +61,7 @@ The notebook and numerical baselines are tutor-provided demonstrations. The work
 - [x] Explain the trade-off between retaining and writing with coupled LSTM gates.
 - [x] Compute the direct cell and forget preactivation gradients for one timestep.
 - [x] Explain when changing the GRU update gate leaves the output unchanged.
-- [ ] Implement a GRU step and check its states and gradients against PyTorch.
+- [x] Implement a GRU step with guidance and check its states and gradients against PyTorch.
 - [ ] Implement an LSTM step and check both states and gradients against PyTorch.
 - [ ] Trace both recurrent gradient paths independently across two steps.
 - [ ] Explain why the tied scalar receives their sum without looking at the notes.

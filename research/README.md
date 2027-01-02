@@ -2,6 +2,14 @@
 
 [Progress](../journal.md) · [Discussion](../conversations/README.md) · [Reference experiments](../reference-runs.md)
 
+<a id="gru-workbook"></a>
+
+## 2027-01-02 · Checking the assembled GRU
+
+Run `python labs/check_recurrent.py gru` from the project root. The [guided implementation](../labs/recurrent_workbook.py) passed the [equal-choice test](#recurrent-workbook) and all four [state and gradient comparisons](../labs/check_recurrent.py) with [PyTorch GRUCell](https://docs.pytorch.org/docs/2.9/generated/torch.nn.GRUCell.html). The inputs, initial hidden state, weights and biases all participated in the gradient checks. Seed 31, PyTorch 2.4.1 on CPU, float64. The $(B,D,H,T)$ cases were $(2,3,4,1)$, $(1,4,2,3)$, $(3,2,5,4)$ and $(2,4,4,2)$.
+
+The last case targets the [earlier projection error](../conversations/2027-01-02.md#turn-02). With $D=H=4$, both `x` and `h` fit the recurrent weight matrix. In a separate negative test with seed 31, using `x` instead of `h` in that projection caused a mismatch at step one. These checks cover short sequences and local gradients. They do not measure training quality or long-term recall.
+
 <a id="recurrent-workbook"></a>
 
 ## 2026-12-31 · Recurrent workbook checks

@@ -18,10 +18,13 @@ def gru_step(x, h, w_ih, w_hh, b_ih, b_hh):
     w_ih: [3H,D]    w_hh: [3H,H]    b_ih, b_hh: [3H] each
     Each block of H rows corresponds to reset, update, then candidate.
     """
-    # 1. Compute the input and hidden projections separately, including biases.
-    # 2. Split each projection into three blocks along the last dimension.
-    # 3. Compute r and z, form the candidate, then mix it with the old state.
-    raise NotImplementedError("Implement gru_step in labs/recurrent_workbook.py")
+    xr, xz, xn = (x @ w_ih.T + b_ih).chunk(3, dim=-1)
+    hr, hz, hn = (h @ w_hh.T + b_hh).chunk(3, dim=-1)
+
+    r = torch.sigmoid(xr + hr)
+    z = torch.sigmoid(xz + hz)
+    n = torch.tanh(xn + r * hn)
+    return z * h + (1 - z) * n
 
 
 def lstm_step(x, h, c, w_ih, w_hh, b_ih, b_hh):

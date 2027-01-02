@@ -251,6 +251,31 @@
     ]
   },
   {
+    "id": "tensor-operations",
+    "title": "Tensor operations in recurrent cells",
+    "lesson": "conversations/2027-01-02.md#turn-01",
+    "terms": [
+      {
+        "id": "broadcasting",
+        "term": "Broadcasting",
+        "definition": "Applying an operation across compatible tensor shapes by treating missing or size-one dimensions as repeated.",
+        "example": "Adding a bias of shape [12] to a projection of shape [2, 12] applies the same bias to both rows."
+      },
+      {
+        "id": "concatenation",
+        "term": "Concatenation",
+        "definition": "Joining tensors along an existing dimension while retaining each input value.",
+        "example": "Joining two [2, 4] projections along the last dimension produces [2, 8]. Adding them instead produces [2, 4]."
+      },
+      {
+        "id": "elementwise-operation",
+        "term": "Element-wise operation",
+        "definition": "Applying an operation separately at corresponding positions in tensors.",
+        "example": "In r * hn, each reset value multiplies the recurrent candidate projection at the same batch row and hidden coordinate."
+      }
+    ]
+  },
+  {
     "id": "gru-gates",
     "title": "GRU reset and update gates",
     "lesson": "conversations/2026-12-30.md#turn-05",

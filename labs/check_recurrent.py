@@ -53,7 +53,8 @@ def check(step, kind):
     if kind == "gru":
         check_equal_choices(step)
         print("PASS  Equal choices: gate contribution and state gradient")
-    for shape in [(2, 3, 4, 1), (1, 4, 2, 3), (3, 2, 5, 4)]:
+    # Equal input and hidden widths let a swapped input pass a shape check.
+    for shape in [(2, 3, 4, 1), (1, 4, 2, 3), (3, 2, 5, 4), (2, 4, 4, 2)]:
         check_rollout(step, kind, *shape)
         print(f"PASS  {kind} states and gradients, (B, D, H, T) = {shape}")
 
