@@ -23,6 +23,7 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Automatic differentiation](#automatic-differentiation)
 - [Backpropagation through time (BPTT)](#bptt)
 - [Batch size](#batch-size)
+- [Beginning-of-sequence token (BOS)](#bos-token)
 - [Broadcasting](#broadcasting)
 - [Candidate state](#candidate)
 - [Cell state](#cell-state)
@@ -275,6 +276,14 @@ A recurrent cell with one state, an update gate that mixes old and proposed stat
 A model in which an encoder represents an input sequence and a decoder uses that representation to generate an output sequence.
 
 **Example** — In the copy task, an encoder reads the digits 4, 2, 7. A decoder tries to emit 4, then 2, then 7.
+
+<a id="bos-token"></a>
+
+### Beginning-of-sequence token (BOS)
+
+A special symbol that marks the start of a sequence. Its embedding can supply the decoder's first input before it has generated any tokens.
+
+**Example** — To copy 4, 2, 7, the [decoder](../conversations/2027-01-02.md#turn-09) reads BOS and predicts the first digit, 4.
 
 <a id="additive-attention"></a>
 

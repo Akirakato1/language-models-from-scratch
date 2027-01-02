@@ -152,7 +152,13 @@
         "example": "In the copy task, an encoder reads the digits 4, 2, 7. A decoder tries to emit 4, then 2, then 7."
       },
       {
-        "id": "additive-attention",
+          "id": "bos-token",
+          "term": "Beginning-of-sequence token (BOS)",
+          "definition": "A special symbol that marks the start of a sequence. Its embedding can supply the decoder's first input before it has generated any tokens.",
+          "example": "To copy 4, 2, 7, the [decoder](../conversations/2027-01-02.md#turn-09) reads BOS and predicts the first digit, 4."
+        },
+        {
+          "id": "additive-attention",
         "term": "Additive attention (Bahdanau attention)",
         "definition": "A mechanism that adds learned projections of a query and each source state, applies a nonlinearity and scores the result. Normalized scores weight the source states.",
         "example": "For three source states, attention weights of 0.1, 0.8 and 0.1 give the second state the largest weight in the current context vector."

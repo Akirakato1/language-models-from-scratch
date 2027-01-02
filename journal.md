@@ -1,9 +1,10 @@
 # Lab log
 
-**Next exercise** — [Continuing an LSTM](conversations/2027-01-02.md#turn-08). Decide whether saving $h_{60}$ alone lets the encoder resume at token 61 and explain why using the step equations. The separate language-model workbook still starts with `examples` in [workbook.py](workbook.py).
+**Next exercise** — [Encoder–decoder copy task](conversations/2027-01-02.md#turn-09). Reason about the decoder's first prediction when two inputs produce identical final encoder states. The separate language-model workbook still starts with `examples` in [workbook.py](workbook.py).
 
 ## 2 January 2027
 
+- **[Continuing an LSTM](conversations/2027-01-02.md#turn-09).** The learner identified both required states and explained why the previous cell enters the next update. The tutor's [split-run experiment](research/README.md#lstm-resume) matched all outputs when both states were passed. Resetting the cell produced an immediate error that nearly disappeared by the end of this example.
 - **[Encoder outputs](conversations/2027-01-02.md#turn-08).** The learner correctly predicted both final shapes and explained the parallel batch rows. They proposed stacking states and removing the initial zeros. The tutor supplied the empty list, the placement of `append` and the time axis. The [guided encoder](research/README.md#lstm-encoder) matched PyTorch on every output, both final states and input gradients in the short tests.
 - **[Encoder input](conversations/2027-01-02.md#turn-07).** The learner correctly selected `X[:, t, :]` and asked about spending the same token budget on longer sequences. The tutor supplied the resulting shape, verified that the first sequence's states agreed across batch sizes and [measured CPU inference times](research/README.md#lstm-batching). The synthetic timing run did not measure prediction quality.
 

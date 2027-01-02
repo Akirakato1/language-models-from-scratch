@@ -2,6 +2,14 @@
 
 [Progress](../journal.md) · [Discussion](../conversations/README.md) · [Reference experiments](../reference-runs.md)
 
+<a id="lstm-resume"></a>
+
+## 2027-01-02 · Can we resume after token 60?
+
+Run `python labs/lstm_resume.py` from the project root. The [experiment](../labs/lstm_resume.py) uses the [workbook encoder](../labs/recurrent_workbook.py) with fixed random weights and inputs, zero initial states and the same 32 sequences in the same order throughout. Each sequence has 100 steps of width 300 and the hidden width is 512. Seed 31, PyTorch 2.4.1, CPU float32, one thread, inference mode.
+
+Passing $(h_{60}, c_{60})$ to the second call reproduced the entire uninterrupted hidden sequence and both final states exactly. In the [comparison](../conversations/2027-01-02.md#turn-09), replacing only $c_{60}$ with zeros gave a maximum absolute hidden-state error across batch rows and coordinates of $0.290685$ at token 61 and $5.96\times10^{-8}$ at token 100. The small final error is specific to this untrained example. The test covers forward values only.
+
 <a id="lstm-encoder"></a>
 
 ## 2027-01-02 · Which state belongs at position zero?
