@@ -80,6 +80,7 @@ Choose a topic or use the alphabetical index. Each topic links back to the lesso
 - [Reparameterization](#reparameterization)
 - [Reset gate (GRU)](#gru-reset-gate)
 - [Sequence length](#sequence-length)
+- [Softmax](#softmax)
 - [Teacher forcing](#teacher-forcing)
 - [Tensor stacking](#tensor-stacking)
 - [Throughput](#throughput)
@@ -319,6 +320,14 @@ A constraint that forces all source information available to the decoder through
 A number that rates how relevant one source position is to the current decoding step, before normalization.
 
 **Example** — When copying the third digit of 4 2 7, the decoder can give the state at position three the highest score.
+
+<a id="softmax"></a>
+
+### Softmax
+
+A function that exponentiates each score and divides by the sum of all the exponentials along a chosen axis. The resulting weights are positive and sum to one.
+
+**Example** — At one decoder step, if the three source scores have exponentials 8, 1 and 1, softmax gives the weights 0.8, 0.1 and 0.1.
 
 <a id="attention-weight"></a>
 

@@ -183,6 +183,12 @@
           "example": "When copying the third digit of 4 2 7, the decoder can give the state at position three the highest score."
         },
         {
+          "id": "softmax",
+          "term": "Softmax",
+          "definition": "A function that exponentiates each score and divides by the sum of all the exponentials along a chosen axis. The resulting weights are positive and sum to one.",
+          "example": "At one decoder step, if the three source scores have exponentials 8, 1 and 1, softmax gives the weights 0.8, 0.1 and 0.1."
+        },
+        {
           "id": "attention-weight",
           "term": "Attention weight",
           "definition": "The coefficient used to scale one source state in a weighted sum. Softmax makes the weights across source positions sum to one for each decoding step.",
